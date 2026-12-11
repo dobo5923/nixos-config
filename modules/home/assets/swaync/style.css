@@ -1,0 +1,83 @@
+/* Основной стиль */
+* {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+}
+
+/* Уведомления */
+.notification {
+  background: #1e1e2e;
+  border: 2px solid #89b4fa;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 8px;
+}
+
+.notification-content {
+  color: #cdd6f4;
+}
+
+.summary {
+  color: #f38ba8;
+  font-weight: bold;
+}
+
+.body {
+  color: #cdd6f4;
+}
+
+.time {
+  color: #6c7086;
+}
+
+/* Прогресс-бар */
+.progress-bar {
+  background: #45475a;
+  border-radius: 4px;
+}
+
+.progress-bar-fill {
+  background: #89b4fa;
+  border-radius: 4px;
+}
+
+/* Control Center */
+.control-center {
+  background: #11111b;
+  border: 2px solid #89b4fa;
+  border-radius: 12px;
+}
+
+.widget-title {
+  color: #cdd6f4;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.widget-dnd {
+  color: #cdd6f4;
+}
+
+/* Кнопки */
+.notification-action {
+  background: #45475a;
+  color: #cdd6f4;
+  border: 1px solid #89b4fa;
+  border-radius: 4px;
+  padding: 6px 12px;
+}
+
+.notification-action:hover {
+  background: #89b4fa;
+  color: #1e1e2e;
+}
+
+/* Кнопка закрытия */
+.notification-close {
+  color: #f38ba8;
+}
+
+.notification-close:hover {
+  background: #f38ba8;
+  color: #1e1e2e;
+}

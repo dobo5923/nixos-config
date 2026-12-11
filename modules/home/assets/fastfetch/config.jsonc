@@ -1,0 +1,32 @@
+// Monolith: the "Classic" preset with the shell's colours, rewritten when they change.
+// Change it in Settings -> Appearance -> Fastfetchlings (/home/dobo/.config/monolith/fastfetch/Classic.jsonc), not here.
+// Classic: your distro's logo on the left and the usual list next to it, in your theme colours
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "logo": {
+    "padding": { "top": 1, "right": 3 },
+    "color": { "1": "#bac3ff", "2": "#e5bad8" }
+  },
+  "display": {
+    "separator": " → ",
+    "color": { "keys": "#bac3ff", "title": "#e5bad8", "output": "#e3e1e9" }
+  },
+  "modules": [
+    "title",
+    { "type": "separator", "outputColor": "#90909a" },
+    "os",
+    "host",
+    "kernel",
+    "uptime",
+    "packages",
+    "shell",
+    "wm",
+    "terminal",
+    "cpu",
+    "gpu",
+    "memory",
+    "disk",
+    "break",
+    { "type": "colors", "symbol": "circle" }
+  ]
+}

@@ -1,0 +1,35 @@
+--- a/src/utils/screengrabber.cpp
++++ b/src/utils/screengrabber.cpp
+@@ -8,6 +8,7 @@
+ 
+ #include <QApplication>
+ #include <QEventLoop>
++#include <QFileInfo>
+ #include <QGuiApplication>
+ #include <QHBoxLayout>
+ #include <QImageReader>
+@@ -18,6 +19,7 @@
+ #include <QPixmap>
+ #include <QProcess>
+ #include <QScreen>
++#include <QThread>
+ #include <QTimer>
+ #include <QWidget>
+ #include <algorithm>
+@@ -93,6 +95,16 @@
+             // Parse this as URI to handle unicode properly
+             QUrl uri = map.value("uri").toString();
+             QString uriString = uri.toLocalFile();
++            // Some portal backends (observed with xdg-desktop-portal-wlr)
++            // may emit the Response before the screenshot file is fully
++            // written. Poll briefly until the file has content, otherwise
++            // the pixmap loads as null and the capture is aborted.
++            for (int i = 0; i < 300; ++i) {
++                QFileInfo info(uriString);
++                if (info.exists() && info.size() > 0)
++                    break;
++                QThread::msleep(10);
++            }
+             res = QPixmap(uriString);
+             QFile imgFile(uriString);
+             imgFile.remove();

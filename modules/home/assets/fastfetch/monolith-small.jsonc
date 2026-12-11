@@ -1,0 +1,43 @@
+// Monolith: the preset in use, for a narrower terminal (small). Rewritten with it.
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "logo": {
+    "type": "small",
+    "color": {
+      "1": "#bac3ff",
+      "2": "#e5bad8"
+    }
+  },
+  "display": {
+    "separator": " \u2192 ",
+    "color": {
+      "keys": "#bac3ff",
+      "title": "#e5bad8",
+      "output": "#e3e1e9"
+    }
+  },
+  "modules": [
+    "title",
+    {
+      "type": "separator",
+      "outputColor": "#90909a"
+    },
+    "os",
+    "host",
+    "kernel",
+    "uptime",
+    "packages",
+    "shell",
+    "wm",
+    "terminal",
+    "cpu",
+    "gpu",
+    "memory",
+    "disk",
+    "break",
+    {
+      "type": "colors",
+      "symbol": "circle"
+    }
+  ]
+}
