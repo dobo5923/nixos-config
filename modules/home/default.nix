@@ -11,6 +11,7 @@
     ./niri.nix
     ./driftwm.nix
     ./rice-gray.nix
+    ./rice-amber.nix
     ./emacs.nix
     ./dotfiles.nix
   ];

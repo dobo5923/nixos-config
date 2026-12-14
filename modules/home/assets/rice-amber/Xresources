@@ -1,0 +1,39 @@
+! rice-amber — urxvt (rxvt-unicode): янтарный фосфор на тёплом чёрном.
+! Мерджится в автостарте openbox: xrdb -merge ~/.config/rice-amber/Xresources
+
+URxvt.font:           xft:Terminus:pixelsize=16,xft:JetBrainsMono Nerd Font:size=10
+URxvt.boldFont:       xft:Terminus:bold:pixelsize=16
+URxvt.italicFont:     xft:Terminus
+URxvt.boldItalicFont: xft:Terminus
+
+URxvt.background:     #0d0a05
+URxvt.foreground:     #ffb000
+URxvt.cursorColor:    #ffd75f
+URxvt.cursorColor2:   #0d0a05
+
+! Палитра — тёплые оттенки одного фосфора: ржавчина, олива, медь.
+URxvt.color0:  #1a1206
+URxvt.color8:  #8a6516
+URxvt.color1:  #c25b2a
+URxvt.color9:  #e87a3a
+URxvt.color2:  #96822e
+URxvt.color10: #c9a83c
+URxvt.color3:  #c79b3d
+URxvt.color11: #ffb000
+URxvt.color4:  #a08a4a
+URxvt.color12: #d4b866
+URxvt.color5:  #b07a3f
+URxvt.color13: #e09a58
+URxvt.color6:  #7f8a52
+URxvt.color14: #a8a85f
+URxvt.color7:  #c8a35a
+URxvt.color15: #ffd75f
+
+! Ретро: широкое внутреннее поле, как у старых терминалов, без скроллбара.
+URxvt.internalBorder: 14
+URxvt.scrollBar:      false
+URxvt.saveLines:      8192
+URxvt.secondaryScreen: 1
+URxvt.secondaryScroll: 1
+URxvt.jumpScroll:     true
+URxvt.pointerBlank:   true

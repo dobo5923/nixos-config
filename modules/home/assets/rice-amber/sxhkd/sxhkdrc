@@ -1,0 +1,60 @@
+# rice-amber — горячие клавиши openbox (sxhkd).
+# Мышечная память graphite: t — терминал, d — лаунчер, s — скриншоты,
+# Escape/shift+e — питание, alt+l — блокировка. Фокус hjkl, столы 1-4,
+# close/maximize — нативные экшены openbox (см. openbox/rc.xml).
+
+# --- запуск -------------------------------------------------------------------
+
+super + {Return,t}
+    urxvt
+super + d
+    ~/.config/rice-amber/scripts/dmenu.sh run
+super + n
+    ~/.config/rice-amber/scripts/wifi-menu.sh
+super + b
+    ~/.config/rice-amber/scripts/bt-menu.sh
+
+# --- система --------------------------------------------------------------------
+
+super + Escape
+    ~/.config/rice-amber/scripts/power-menu.sh
+super + shift + e
+    ~/.config/rice-amber/scripts/power-menu.sh
+super + alt + l
+    i3lock -c 0d0a05 -n
+super + shift + p
+    xset dpms force off
+
+# --- скриншоты ------------------------------------------------------------------
+
+super + s
+    ~/.config/rice-amber/scripts/screenshot.sh
+super + shift + s
+    ~/.config/rice-amber/scripts/screenshot.sh
+super + ctrl + s
+    ~/.config/rice-amber/scripts/screenshot.sh full
+super + alt + s
+    ~/.config/rice-amber/scripts/screenshot.sh window
+Print
+    ~/.config/rice-amber/scripts/screenshot.sh full
+shift + Print
+    ~/.config/rice-amber/scripts/screenshot.sh
+ctrl + Print
+    ~/.config/rice-amber/scripts/screenshot.sh window
+
+# --- звук / медиа / яркость -------------------------------------------------------
+
+XF86AudioRaiseVolume
+    pactl set-sink-volume @DEFAULT_SINK@ +5%
+XF86AudioLowerVolume
+    pactl set-sink-volume @DEFAULT_SINK@ -5%
+XF86AudioMute
+    pactl set-sink-mute @DEFAULT_SINK@ toggle
+XF86AudioMicMute
+    pactl set-source-mute @DEFAULT_SOURCE@ toggle
+XF86Audio{Play,Stop,Prev,Next}
+    playerctl {play-pause,stop,previous,next}
+XF86MonBrightnessUp
+    brightnessctl set +10%
+XF86MonBrightnessDown
+    brightnessctl set 10%-

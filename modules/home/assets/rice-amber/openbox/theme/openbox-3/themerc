@@ -1,0 +1,87 @@
+! rice-amber — тема openbox AmberCRT.
+! Тёплый чёрный фон, янтарный фосфор, пиксельные кнопки из xbm/,
+! шрифт — битмапный Terminus.
+
+border.width: 1
+padding.width: 2
+window.handle.width: 0
+window.client.padding.width: 0
+window.round_corners: no
+menu.overlap.x: 0
+
+! --- активное окно ---------------------------------------------------------
+
+window.active.border.color: #ffb000
+window.active.title.bg: Flat Solid #0d0a05
+window.active.title.separator.color: #0d0a05
+window.active.label.bg: Parentrelative
+window.active.label.text.color: #ffb000
+window.active.handle.bg: Flat Solid #0d0a05
+window.active.grip.bg: Flat Solid #0d0a05
+
+! --- неактивное окно ---------------------------------------------------------
+
+window.inactive.border.color: #3a2a10
+window.inactive.title.bg: Flat Solid #0d0a05
+window.inactive.title.separator.color: #0d0a05
+window.inactive.label.bg: Parentrelative
+window.inactive.label.text.color: #8a6516
+window.inactive.handle.bg: Flat Solid #0d0a05
+window.inactive.grip.bg: Flat Solid #0d0a05
+
+! --- кнопки (маски xbm/) ------------------------------------------------------
+
+window.active.button.unpressed.bg: Parentrelative
+window.active.button.unpressed.image.color: #ffb000
+window.active.button.pressed.bg: Flat Solid #ffb000
+window.active.button.pressed.image.color: #0d0a05
+window.active.button.hover.bg: Parentrelative
+window.active.button.hover.image.color: #ffd75f
+window.active.button.toggled.unpressed.bg: Parentrelative
+window.active.button.toggled.unpressed.image.color: #ffd75f
+window.active.button.toggled.pressed.bg: Flat Solid #ffb000
+window.active.button.toggled.pressed.image.color: #0d0a05
+window.active.button.toggled.hover.bg: Parentrelative
+window.active.button.toggled.hover.image.color: #ffd75f
+window.active.button.disabled.bg: Parentrelative
+window.active.button.disabled.image.color: #241a0a
+
+window.inactive.button.unpressed.bg: Parentrelative
+window.inactive.button.unpressed.image.color: #3a2a10
+window.inactive.button.disabled.bg: Parentrelative
+window.inactive.button.disabled.image.color: #241a0a
+
+! --- меню ------------------------------------------------------------------
+
+menu.border.color: #ffb000
+menu.border.width: 1
+menu.title.bg: Flat Solid #0d0a05
+menu.title.text.color: #ffd75f
+menu.title.text.justify: Left
+menu.items.bg: Flat Solid #0d0a05
+menu.items.text.color: #c8901f
+menu.items.disabled.text.color: #5a421a
+menu.items.active.bg: Flat Solid #ffb000
+menu.items.active.text.color: #0d0a05
+menu.items.padding.x: 8
+menu.items.padding.y: 3
+menu.separator.color: #3a2a10
+menu.separator.width: 1
+
+! --- OSD (переключение окон alt-tab / super-tab) -----------------------------
+
+osd.border.width: 1
+osd.border.color: #ffb000
+osd.bg: Flat Solid #0d0a05
+osd.label.bg: Parentrelative
+osd.label.text.color: #ffb000
+osd.hilight.bg: Flat Solid #ffb000
+osd.unhilight.bg: Flat Solid #3a2a10
+
+! --- шрифты: битмапный Terminus ---------------------------------------------
+
+window.active.label.text.font: Terminus
+window.inactive.label.text.font: Terminus
+menu.items.font: Terminus
+menu.title.text.font: Terminus
+osd.label.text.font: Terminus

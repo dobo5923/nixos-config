@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- rice-amber — конфиг openbox. Оконные экшены (фокус, столы, maximize)
+     живут здесь нативными экшенами ob; запуск программ и скриншоты —
+     в sxhkd (~/.config/rice-amber/sxhkd/sxhkdrc). Имена экшенов сверены
+     с openbox 3.6.1. -->
+<openbox_config xmlns="http://openbox.org/3.4/xrc">
+
+<resistance>
+  <edge_strength>10</edge_strength>
+  <window_strength>10</window_strength>
+</resistance>
+
+<focus>
+  <focusNew>yes</focusNew>
+  <followMouse>no</followMouse>
+  <focusLast>yes</focusLast>
+  <underMouse>no</underMouse>
+  <focusDelay>200</focusDelay>
+  <raiseOnFocus>no</raiseOnFocus>
+</focus>
+
+<placement>
+  <policy>Smart</policy>
+  <center>no</center>
+  <monitor>Primary</monitor>
+</placement>
+
+<theme>
+  <name>AmberCRT</name>
+  <titleLayout>MC</titleLayout>
+  <keepBorder>yes</keepBorder>
+  <animateIconify>no</animateIconify>
+</theme>
+
+<desktops>
+  <number>4</number>
+  <firstdesk>1</firstdesk>
+  <names>
+    <name>1</name><name>2</name><name>3</name><name>4</name>
+  </names>
+  <popupTime>0</popupTime>
+</desktops>
+
+<!-- Ретро: ресайз каркасом, без перерисовки содержимого. -->
+<resize>
+  <drawContents>no</drawContents>
+  <popupShow>Never</popupShow>
+  <popupPosition>Center</popupPosition>
+</resize>
+
+<margins>
+  <top>0</top>
+  <bottom>0</bottom>
+  <left>0</left>
+  <right>0</right>
+</margins>
+
+<keyboard>
+  <!-- фокус по направлениям — hjkl и стрелки, как в graphite -->
+  <keybind key="W-h"><action name="DirectionalFocusWest"/></keybind>
+  <keybind key="W-j"><action name="DirectionalFocusSouth"/></keybind>
+  <keybind key="W-k"><action name="DirectionalFocusNorth"/></keybind>
+  <keybind key="W-l"><action name="DirectionalFocusEast"/></keybind>
+  <keybind key="W-Left"><action name="DirectionalFocusWest"/></keybind>
+  <keybind key="W-Down"><action name="DirectionalFocusSouth"/></keybind>
+  <keybind key="W-Up"><action name="DirectionalFocusNorth"/></keybind>
+  <keybind key="W-Right"><action name="DirectionalFocusEast"/></keybind>
+
+  <!-- окна -->
+  <keybind key="W-q"><action name="Close"/></keybind>
+  <keybind key="A-F4"><action name="Close"/></keybind>
+  <keybind key="W-f"><action name="ToggleFullscreen"/></keybind>
+  <keybind key="W-m"><action name="ToggleMaximizeFull"/></keybind>
+  <keybind key="W-c"><action name="MoveToCenter"/></keybind>
+  <keybind key="W-v"><action name="ToggleShade"/></keybind>
+  <keybind key="W-Tab"><action name="NextWindow"/></keybind>
+  <keybind key="W-S-Tab"><action name="PreviousWindow"/></keybind>
+
+  <!-- столы: 1-4, с переносом окна (niri-привычка super+shift+N) -->
+  <keybind key="W-1"><action name="GoToDesktop"><to>1</to></action></keybind>
+  <keybind key="W-2"><action name="GoToDesktop"><to>2</to></action></keybind>
+  <keybind key="W-3"><action name="GoToDesktop"><to>3</to></action></keybind>
+  <keybind key="W-4"><action name="GoToDesktop"><to>4</to></action></keybind>
+  <keybind key="W-S-1"><action name="SendToDesktop"><desktop>1</desktop></action></keybind>
+  <keybind key="W-S-2"><action name="SendToDesktop"><desktop>2</desktop></action></keybind>
+  <keybind key="W-S-3"><action name="SendToDesktop"><desktop>3</desktop></action></keybind>
+  <keybind key="W-S-4"><action name="SendToDesktop"><desktop>4</desktop></action></keybind>
+  <keybind key="W-u"><action name="DesktopPrevious"/></keybind>
+  <keybind key="W-i"><action name="DesktopNext"/></keybind>
+  <keybind key="W-S-u"><action name="SendToDesktopPrevious"/></keybind>
+  <keybind key="W-S-i"><action name="SendToDesktopNext"/></keybind>
+</keyboard>
+
+<mouse>
+  <dragThreshold>8</dragThreshold>
+  <doubleClickTime>300</doubleClickTime>
+
+  <!-- классика: alt+ЛКМ — перетащить, alt+ПКМ — ресайз -->
+  <context name="Frame">
+    <mousebind button="A-Left" action="Drag"><action name="Move"/></mousebind>
+    <mousebind button="A-Right" action="Drag"><action name="Resize"/></mousebind>
+  </context>
+
+  <context name="Titlebar">
+    <mousebind button="Left" action="Press">
+      <action name="Focus"/><action name="Raise"/>
+    </mousebind>
+    <mousebind button="Left" action="Drag"><action name="Move"/></mousebind>
+    <mousebind button="Left" action="Click"><action name="Unshade"/></mousebind>
+    <mousebind button="Left" action="DoubleClick"><action name="ToggleMaximizeFull"/></mousebind>
+    <mousebind button="Middle" action="Press">
+      <action name="FocusToBottom"/><action name="Unfocus"/><action name="Lower"/>
+    </mousebind>
+    <mousebind button="Right" action="Press">
+      <action name="Focus"/><action name="Raise"/>
+      <action name="ShowMenu"><menu>client-menu</menu></action>
+    </mousebind>
+  </context>
+
+  <context name="Client">
+    <mousebind button="Left" action="Press">
+      <action name="Focus"/><action name="Raise"/>
+    </mousebind>
+  </context>
+
+  <!-- корень: ПКМ — меню, колесо — столы -->
+  <context name="Root">
+    <mousebind button="Right" action="Press">
+      <action name="ShowMenu"><menu>root-menu</menu></action>
+    </mousebind>
+    <mousebind button="Middle" action="Press">
+      <action name="ShowMenu"><menu>client-list-combined-menu</menu></action>
+    </mousebind>
+    <mousebind button="Up" action="Click">
+      <action name="GoToDesktop"><to>previous</to><wrap>yes</wrap></action>
+    </mousebind>
+    <mousebind button="Down" action="Click">
+      <action name="GoToDesktop"><to>next</to><wrap>yes</wrap></action>
+    </mousebind>
+  </context>
+</mouse>
+
+<menu>
+  <file>menu.xml</file>
+  <hideDelay>200</hideDelay>
+  <middle>no</middle>
+  <submenuShowDelay>100</submenuShowDelay>
+</menu>
+
+</openbox_config>

@@ -1,0 +1,42 @@
+# rice-amber — уведомления: чёрный фон, янтарная рамка, острые углы.
+
+[global]
+    monitor = 0
+    follow = none
+    width = 320
+    height = (100, 100)
+    origin = top-right
+    offset = (12, 12)
+    notification_limit = 4
+    frame_width = 1
+    frame_color = "#ffb000"
+    separator_color = frame
+    corner_radius = 0
+    padding = 8
+    horizontal_padding = 10
+    font = Terminus 11
+    markup = full
+    format = "<b>%s</b>\n%b"
+    alignment = left
+    icon_position = off
+
+    background = "#0d0a05"
+    foreground = "#ffb000"
+
+[urgency_low]
+    background = "#0d0a05"
+    foreground = "#a8791f"
+    frame_color = "#3a2a10"
+    timeout = 4
+
+[urgency_normal]
+    background = "#0d0a05"
+    foreground = "#ffb000"
+    frame_color = "#ffb000"
+    timeout = 6
+
+[urgency_critical]
+    background = "#0d0a05"
+    foreground = "#ffd75f"
+    frame_color = "#ffd75f"
+    timeout = 0

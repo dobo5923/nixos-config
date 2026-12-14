@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- rice-amber — корневое меню openbox (правый клик по десктопу). -->
+<openbox_menu xmlns="http://openbox.org/3.4/xmenu">
+
+<menu id="root-menu" label="rice-amber">
+  <item label="терминал">
+    <action name="Execute"><command>urxvt</command></action>
+  </item>
+  <item label="запустить...">
+    <action name="Execute">
+      <command>sh -c "$HOME/.config/rice-amber/scripts/dmenu.sh run"</command>
+    </action>
+  </item>
+  <separator/>
+  <item label="звук">
+    <action name="Execute"><command>pavucontrol</command></action>
+  </item>
+  <item label="сеть">
+    <action name="Execute"><command>nm-connection-editor</command></action>
+  </item>
+  <item label="блютуз">
+    <action name="Execute"><command>blueman-manager</command></action>
+  </item>
+  <item label="скриншот">
+    <action name="Execute">
+      <command>sh -c "$HOME/.config/rice-amber/scripts/screenshot.sh"</command>
+    </action>
+  </item>
+  <separator/>
+  <item label="перечитать конфиг"><action name="Reconfigure"/></item>
+  <item label="перезапуск"><action name="Restart"/></item>
+  <item label="выйти"><action name="Exit"><prompt>no</prompt></action></item>
+</menu>
+
+</openbox_menu>

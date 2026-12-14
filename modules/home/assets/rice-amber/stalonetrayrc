@@ -1,0 +1,16 @@
+# rice-amber — плавающий трей в правом нижнем углу: сеть, bluetooth,
+# звук, флешки. Растёт влево-вверх от угла (grow_gravity SE).
+geometry "1x1-12-12"
+grow_gravity SE
+icon_gravity SE
+icon_size 20
+decorations none
+dockapp_mode none
+window_type normal
+window_layer top
+window_strut none
+sticky true
+skip_taskbar true
+transparent false
+parent_bg false
+background "#0d0a05"
