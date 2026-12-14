@@ -11,10 +11,13 @@
   fonts.packages = with pkgs; [ terminus_font ];
 
   environment.systemPackages = with pkgs; [
-    # терминал, лаунчер, трей
+    # терминал, лаунчер, трей, хоткеи
+    # (sxhkd нужен в PATH: autostart openbox зовёт его без полного пути,
+    # а bspwm-модуль даёт свой sxhkd только bspwm-сессии)
     rxvt-unicode
     dmenu
     stalonetray
+    sxhkd
 
     # карточка системы, уведомления
     conky
