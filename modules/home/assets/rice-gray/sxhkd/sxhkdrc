@@ -1,0 +1,71 @@
+# graphite — горячие клавиши bspwm
+
+# терминал / меню / шоукейс
+super + Return
+    kitty
+super + d
+    rofi -show drun -theme ~/.config/rice-gray/rofi.rasi
+super + Tab
+    rofi -show window -theme ~/.config/rice-gray/rofi.rasi
+super + shift + i
+    ~/.config/rice-gray/scripts/showcase.sh
+
+# система
+super + Escape
+    ~/.config/rice-gray/scripts/powermenu.sh
+super + shift + Escape
+    i3lock -c 0b0b0b -n
+super + shift + s
+    ~/.config/rice-gray/scripts/screenshot.sh
+Print
+    ~/.config/rice-gray/scripts/screenshot.sh full
+super + shift + r
+    bspc wm -r
+
+# фокус
+super + {h,j,k,l}
+    bspc node -f {west,south,north,east}
+super + {Left,Down,Up,Right}
+    bspc node -f {west,south,north,east}
+
+# поменять местами
+super + shift + {h,j,k,l}
+    bspc node -s {west,south,north,east}
+
+# ресайз плавающих / преселект
+super + alt + {h,j,k,l}
+    bspc node -z {left -20 0,down 0 20,up 0 -20,right 20 0}
+super + ctrl + {h,j,k,l}
+    bspc node -p {west,south,north,east}
+
+# рабочие столы
+super + {1-5}
+    bspc desktop -f {1-5}
+super + shift + {1-5}
+    bspc node -d {1-5}
+
+# окна
+super + q
+    bspc node -c
+super + t
+    bspc node -t tiled
+super + v
+    bspc node -t ~floating
+super + f
+    bspc node -t ~fullscreen
+super + m
+    bspc node -t ~fullscreen
+
+# звук / яркость
+XF86AudioRaiseVolume
+    pactl set-sink-volume @DEFAULT_SINK@ +5%
+XF86AudioLowerVolume
+    pactl set-sink-volume @DEFAULT_SINK@ -5%
+XF86AudioMute
+    pactl set-sink-mute @DEFAULT_SINK@ toggle
+XF86AudioMicMute
+    pactl set-source-mute @DEFAULT_SOURCE@ toggle
+XF86MonBrightnessUp
+    brightnessctl set +10%
+XF86MonBrightnessDown
+    brightnessctl set 10%-

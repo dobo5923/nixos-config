@@ -1,0 +1,41 @@
+[global]
+    monitor = 0
+    follow = none
+    width = 340
+    height = (120, 120)
+    origin = top-right
+    offset = (14, 14)
+    notification_limit = 5
+    frame_width = 1
+    frame_color = "#2E2E2E"
+    gap_size = 8
+    separator_color = frame
+    corner_radius = 12
+    padding = 10
+    horizontal_padding = 12
+    text_icon_padding = 8
+    font = Cozette 11
+    line_height = 2
+    markup = full
+    format = "<b>%s</b>\n%b"
+    alignment = left
+    icon_position = off
+
+    background = "#121212EE"
+    foreground = "#C8C8C8"
+
+[urgency_low]
+    background = "#121212EE"
+    foreground = "#8A8A8A"
+    timeout = 4
+
+[urgency_normal]
+    background = "#121212EE"
+    foreground = "#C8C8C8"
+    timeout = 6
+
+[urgency_critical]
+    background = "#1A1A1AEE"
+    foreground = "#F2F2F2"
+    frame_color = "#8A8A8A"
+    timeout = 0

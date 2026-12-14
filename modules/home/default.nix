@@ -10,6 +10,7 @@
     ./theme.nix
     ./niri.nix
     ./driftwm.nix
+    ./rice-gray.nix
     ./emacs.nix
     ./dotfiles.nix
   ];

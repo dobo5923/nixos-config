@@ -13,6 +13,7 @@
     ../../modules/system/hardware.nix
     ../../modules/system/desktop.nix
     ../../modules/system/wm.nix
+    ../../modules/system/rice-gray.nix
     ../../modules/system/programs.nix
     ../../modules/system/services.nix
     ../../modules/system/fonts.nix

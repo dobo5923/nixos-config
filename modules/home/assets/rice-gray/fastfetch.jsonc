@@ -1,0 +1,26 @@
+// graphite — fastfetch для карточки-шоукейса
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "logo": {
+    "type": "small",
+    "source": "nixos",
+    "padding": { "top": 0, "right": 3 },
+    "color": { "1": "#D8D8D8", "2": "#7A7A7A" }
+  },
+  "display": {
+    "separator": "  ",
+    "color": { "keys": "#7A7A7A", "title": "#E0E0E0", "output": "#BDBDBD" }
+  },
+  "modules": [
+    "title",
+    { "type": "separator", "outputColor": "#3A3A3A" },
+    "os",
+    "host",
+    "kernel",
+    "wm",
+    "shell",
+    "uptime",
+    "packages",
+    "memory"
+  ]
+}
