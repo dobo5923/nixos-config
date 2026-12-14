@@ -17,9 +17,25 @@
     options = "grp:alt_shift_toggle,grp:win_space_toggle";
   };
 
-  # SDDM
-  services.displayManager.sddm.enable = true;
-  services.displayManager.sddm.wayland.enable = true;
+  # ly — TUI-гритер на tty1 вместо SDDM. Оформление — графитовая палитра rice-gray:
+  # цвета в формате 0xSSRRGGBB (SS — биты стиля: bold/underline/..., RR GG BB — RGB).
+  services.displayManager.ly = {
+    enable = true;
+    settings = {
+      # Фон #121212, текст #C8C8C8, рамка #2E2E2E, ошибка — красный с bold
+      bg = "0x00121212";
+      fg = "0x00C8C8C8";
+      border_fg = "0x002E2E2E";
+      error_fg = "0x01E06C75";
+      # Часы справа сверху, как в райсе; батарейка слева сверху
+      clock = "%H:%M";
+      battery_id = "BAT0";
+      # Точка вместо звёздочки в поле пароля
+      asterisk = "0x2022";
+      numlock = true;
+      blank_box = true;
+    };
+  };
 
   # KDE Plasma 6
   services.desktopManager.plasma6.enable = true;
