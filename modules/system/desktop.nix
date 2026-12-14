@@ -12,7 +12,9 @@
   services.xserver.xkb = {
     layout = "us,ru";
     variant = "";
-    options = "grp:alt_shift_toggle,super_space_toggle"; # Switch using Alt + Shift
+    # alt+shift и super+space. В XKB группа Super называется win:
+    # варианта grp:super_space_toggle не существует.
+    options = "grp:alt_shift_toggle,grp:win_space_toggle";
   };
 
   # SDDM
