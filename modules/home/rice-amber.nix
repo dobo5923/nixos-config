@@ -41,7 +41,7 @@ in
       xset dpms 0 0 900
 
       # Управление (sxhkd с rice-amber конфигом), уведомления, карточка, трей.
-      sxhkd -c "$RICE/sxhkdrc" &
+      sxhkd -c "$RICE/sxhkd/sxhkdrc" &
       dunst --config "$RICE/dunstrc" &
       conky -c "$RICE/conky.conf" &
       stalonetray &
