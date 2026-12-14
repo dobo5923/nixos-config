@@ -51,6 +51,13 @@
   xdg.configFile."gtk-3.0/gtk.css".text = "";
   xdg.configFile."gtk-4.0/gtk.css".text = "";
 
+  # ~/.gtkrc-2.0 генерирует сам HM (тема/курсор/шрифт gtk2), но Plasma
+  # (kde-gtk-config) при входе в свою сессию затирает симлинк обычным
+  # файлом. Без force следующая активация пытается забэкапить его в
+  # .gtkrc-2.0.backup, натыкается на старый бэкап и падает целиком —
+  # вместе с ней не раскладываются вообще все файлы HM (было 2025-12-14).
+  gtk.gtk2.force = true;
+
   home.pointerCursor = {
     name = "Bibata-Modern-Ice";
     package = pkgs.bibata-cursors;
