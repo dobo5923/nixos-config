@@ -1,8 +1,6 @@
 # nixos-config
 
-Мой домашний NixOS-конфиг: флейки, Home Manager, driftwm на niri и тёмная тема
-в духе Tokyo Night. Всё в одном репозитории, чтобы систему можно было поднять
-одной командой.
+Мой NixOS конфиг: флейки, Home Manager, driftwm,niri. 
 
 ![Скриншот](docs/screenshot.png)
 
