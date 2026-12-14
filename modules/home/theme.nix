@@ -41,9 +41,15 @@
       gtk-decoration-layout = "icon:minimize,maximize,close";
     };
 
-    # gtk.css/colors.css в ~/.config/gtk-{3,4}.0 пишет matugen — их HM не трогает
-    gtk4.theme = null;
+    # gtk4.theme = null — libadwaita слушает color-scheme из dconf выше
   };
+
+  # gtk.css в ~/.config/gtk-{3,4}.0 раньше генерировали matugen (с чужими
+  # путями /home/machado в конфиге) и Plasma — её Breeze Light делал все
+  # gtk-приложения светлыми поверх adw-gtk3-dark. Держим файлы пустыми:
+  # цвета целиком даёт тёмная тема. Вернуть matugen — удалить эти строки.
+  xdg.configFile."gtk-3.0/gtk.css".text = "";
+  xdg.configFile."gtk-4.0/gtk.css".text = "";
 
   home.pointerCursor = {
     name = "Bibata-Modern-Ice";
