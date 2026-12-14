@@ -1,6 +1,5 @@
-# graphite — терминал райса. Грузится ПОВЕРХ основного конфига:
-#   alacritty --config-file ~/.config/rice-gray/alacritty.toml
-# поэтому тут только то, чем райс отличается от noctalia.
+# graphite — терминал райса. В alacritty 0.17 --config-file ЗАМЕНЯЕТ
+# основной конфиг; шелл не указан — берётся логин-шелл (zsh).
 
 [font]
 normal.family = "CozetteVector"

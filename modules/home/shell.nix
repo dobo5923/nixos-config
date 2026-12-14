@@ -120,8 +120,9 @@
       bindkey "^[[3~" delete-char
 
       # В X11-райсе (bspwm) fastfetch показывает минималистичный конфиг райса,
-      # в остальных сессиях — обычный ~/.config/fastfetch/config.jsonc
-      if [ "$XDG_SESSION_DESKTOP" = "bspwm" ]; then
+      # в остальных сессиях — обычный ~/.config/fastfetch/config.jsonc.
+      # XDG_SESSION_DESKTOP у X11-сессии NixOS — "none+bspwm", поэтому подстрока.
+      if [ "$XDG_SESSION_TYPE" = "x11" ] || [[ "$XDG_SESSION_DESKTOP" = *bspwm* ]]; then
         alias fastfetch='fastfetch --config ~/.config/rice-gray/fastfetch.jsonc'
       fi
     '';

@@ -15,6 +15,16 @@ alias podman-desktop='flatpak run io.podman_desktop.PodmanDesktop'
 alias topdf='libreoffice --headless --convert-to pdf'
 end
 
+# В X11-райсе (bspwm) fastfetch показывает минималистичный конфиг райса,
+# в остальных сессиях — обычный ~/.config/fastfetch/config.jsonc.
+# command — чтобы функция не вызвала сама себя; XDG_SESSION_DESKTOP у
+# X11-сессии NixOS — "none+bspwm", поэтому подстрока.
+if test "$XDG_SESSION_TYPE" = x11; or string match -q -- '*bspwm*' "$XDG_SESSION_DESKTOP"
+    function fastfetch --description "fastfetch с конфигом райса"
+        command fastfetch --config ~/.config/rice-gray/fastfetch.jsonc $argv
+    end
+end
+
 function last_history_item
     echo $history[1]
 end
