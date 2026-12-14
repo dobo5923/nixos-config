@@ -118,6 +118,12 @@
       bindkey "^[[H" beginning-of-line
       bindkey "^[[F" end-of-line
       bindkey "^[[3~" delete-char
+
+      # В X11-райсе (bspwm) fastfetch показывает минималистичный конфиг райса,
+      # в остальных сессиях — обычный ~/.config/fastfetch/config.jsonc
+      if [ "$XDG_SESSION_DESKTOP" = "bspwm" ]; then
+        alias fastfetch='fastfetch --config ~/.config/rice-gray/fastfetch.jsonc'
+      fi
     '';
   };
 
