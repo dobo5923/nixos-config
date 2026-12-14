@@ -1,16 +1,15 @@
 #!/usr/bin/env sh
 
-# graphite — X11 rice: bspwm + polybar + picom.
+# graphite — X11 rice: bspwm + polybar + picom + conky.
 # Всё, что относится к райсу, живёт в ~/.config/rice-gray.
 
 unset WAYLAND_DISPLAY
 export XDG_CURRENT_DESKTOP=bspwm
 export XDG_SESSION_DESKTOP=bspwm
 export GTK_THEME=adw-gtk3-dark
-export KITTY_CONFIG_DIRECTORY="$HOME/.config/kitty-grey"
 
 # --- рабочие столы -------------------------------------------------------
-bspc monitor -d 1 2 3 4 5
+bspc monitor -d 1 2 3 4 5 6 7 8 9
 
 # --- внешний вид ---------------------------------------------------------
 bspc config border_width          1
@@ -29,6 +28,7 @@ picom --config "$HOME/.config/rice-gray/picom.conf" &
 polybar -c "$HOME/.config/rice-gray/polybar.ini" main &
 polybar -c "$HOME/.config/rice-gray/polybar.ini" tray &
 dunst --config "$HOME/.config/rice-gray/dunstrc" &
+conky -c "$HOME/.config/rice-gray/conky.conf" &
 
 # --- трей: вайфай, блютуз, звук, флешки -----------------------------------
 nm-applet &

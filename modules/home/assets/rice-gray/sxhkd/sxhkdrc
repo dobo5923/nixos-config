@@ -1,8 +1,13 @@
-# graphite — горячие клавиши bspwm
+# graphite — горячие клавиши bspwm.
+# Мышечная память из niri/driftwm: t — терминал, d — лаунчер, hjkl — фокус,
+# shift/ctrl+hjkl — перенос, u/i и PageUp/Page_Down — столы, v — плавающее,
+# c — центр, w — monocle, q — закрыть; s — скриншот области, ctrl+s — экран,
+# alt+s — окно; shift+e — меню питания, alt+l — блокировка, shift+p — гасить экран.
 
-# терминал / меню / шоукейс
-super + Return
-    kitty
+# --- запуск ------------------------------------------------------------------
+
+super + {Return,t}
+    alacritty --config-file ~/.config/rice-gray/alacritty.toml
 super + d
     rofi -show drun -theme ~/.config/rice-gray/rofi.rasi
 super + Tab
@@ -10,53 +15,98 @@ super + Tab
 super + shift + i
     ~/.config/rice-gray/scripts/showcase.sh
 
-# система
+# --- система -------------------------------------------------------------------
+
 super + Escape
     ~/.config/rice-gray/scripts/powermenu.sh
-super + shift + Escape
+super + shift + e
+    ~/.config/rice-gray/scripts/powermenu.sh
+super + alt + l
     i3lock -c 0b0b0b -n
-super + shift + s
-    ~/.config/rice-gray/scripts/screenshot.sh
-Print
-    ~/.config/rice-gray/scripts/screenshot.sh full
+super + shift + p
+    xset dpms force off
 super + shift + r
     bspc wm -r
 
-# фокус
+# --- скриншоты -----------------------------------------------------------------
+
+super + s
+    ~/.config/rice-gray/scripts/screenshot.sh
+super + shift + s
+    ~/.config/rice-gray/scripts/screenshot.sh
+super + ctrl + s
+    ~/.config/rice-gray/scripts/screenshot.sh full
+super + alt + s
+    ~/.config/rice-gray/scripts/screenshot.sh window
+Print
+    ~/.config/rice-gray/scripts/screenshot.sh full
+shift + Print
+    ~/.config/rice-gray/scripts/screenshot.sh
+ctrl + Print
+    ~/.config/rice-gray/scripts/screenshot.sh window
+
+# --- фокус ---------------------------------------------------------------------
+
 super + {h,j,k,l}
     bspc node -f {west,south,north,east}
 super + {Left,Down,Up,Right}
     bspc node -f {west,south,north,east}
+super + {Home,End}
+    bspc node -f {oldest,newest}
 
-# поменять местами
+# перенос окна (niri: ctrl, driftwm: shift)
 super + shift + {h,j,k,l}
     bspc node -s {west,south,north,east}
-
-# ресайз плавающих / преселект
-super + alt + {h,j,k,l}
-    bspc node -z {left -20 0,down 0 20,up 0 -20,right 20 0}
 super + ctrl + {h,j,k,l}
+    bspc node -s {west,south,north,east}
+super + ctrl + {Left,Down,Up,Right}
+    bspc node -s {west,south,north,east}
+
+# преселект стороны для следующего окна
+super + ctrl + shift + {h,j,k,l}
     bspc node -p {west,south,north,east}
 
-# рабочие столы
-super + {1-5}
-    bspc desktop -f {1-5}
-super + shift + {1-5}
-    bspc node -d {1-5}
+# --- состояние окна --------------------------------------------------------------
 
-# окна
+super + {v,f,m,shift + f}
+    bspc node -t {~floating,~fullscreen,~fullscreen,~fullscreen}
+super + w
+    bspc desktop -l next
 super + q
     bspc node -c
-super + t
-    bspc node -t tiled
-super + v
-    bspc node -t ~floating
-super + f
-    bspc node -t ~fullscreen
-super + m
-    bspc node -t ~fullscreen
+super + c
+    ~/.config/rice-gray/scripts/center-window.sh
+super + shift + v
+    bspc query -N -n focused.floating >/dev/null 2>&1 && bspc node -f newest.tiled || bspc node -f newest.floating
 
-# звук / яркость
+# --- размеры ---------------------------------------------------------------------
+
+super + alt + {Left,Down,Up,Right}
+    bspc node -z {left -20 0,down 0 20,up 0 -20,right 20 0}
+super + {minus,equal}
+    bspc node -z right {-60 0,60 0}
+super + shift + {minus,equal}
+    bspc node -z down {0 -60,0 60}
+
+# --- рабочие столы -----------------------------------------------------------------
+
+super + {1-9}
+    bspc desktop -f {1-9}
+super + shift + {1-9}
+    bspc node -d {1-9}
+super + ctrl + {1-9}
+    bspc node -d {1-9}
+super + {u,i}
+    bspc desktop -f {prev,next}
+super + ctrl + {u,i}
+    bspc node -d {prev,next}
+super + {Page_Up,Page_Down}
+    bspc desktop -f {prev,next}
+super + ctrl + {Page_Up,Page_Down}
+    bspc node -d {prev,next}
+
+# --- звук / медиа / яркость ----------------------------------------------------------
+
 XF86AudioRaiseVolume
     pactl set-sink-volume @DEFAULT_SINK@ +5%
 XF86AudioLowerVolume
@@ -65,6 +115,8 @@ XF86AudioMute
     pactl set-sink-mute @DEFAULT_SINK@ toggle
 XF86AudioMicMute
     pactl set-source-mute @DEFAULT_SOURCE@ toggle
+XF86Audio{Play,Stop,Prev,Next}
+    playerctl {play-pause,stop,previous,next}
 XF86MonBrightnessUp
     brightnessctl set +10%
 XF86MonBrightnessDown

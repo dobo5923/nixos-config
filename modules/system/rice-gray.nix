@@ -24,6 +24,12 @@
     dunst
     libnotify
 
+    # карточка системы
+    conky
+
+    # медиа-клавиши
+    playerctl
+
     # трей и настройка железа
     networkmanagerapplet
     blueman

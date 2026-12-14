@@ -1,0 +1,44 @@
+# graphite — терминал райса. Грузится ПОВЕРХ основного конфига:
+#   alacritty --config-file ~/.config/rice-gray/alacritty.toml
+# поэтому тут только то, чем райс отличается от noctalia.
+
+[font]
+normal.family = "CozetteVector"
+size = 11.0
+
+[window]
+opacity = 0.88
+decorations = "none"
+
+[window.padding]
+x = 14
+y = 14
+
+[cursor]
+style = { shape = "Beam", blinking = "Off" }
+
+[colors]
+primary = { background = "#121212", foreground = "#C8C8C8" }
+cursor = { text = "#121212", cursor = "#C8C8C8" }
+vi_mode_cursor = { text = "#121212", cursor = "#C8C8C8" }
+selection = { text = "#F2F2F2", background = "#2C2C2C" }
+
+[colors.normal]
+black   = "#161616"
+red     = "#9A7F7F"
+green   = "#7F8F80"
+yellow  = "#9A927F"
+blue    = "#7F8A9A"
+magenta = "#8F7F9A"
+cyan    = "#7F929A"
+white   = "#BDBDBD"
+
+[colors.bright]
+black   = "#3A3A3A"
+red     = "#B59595"
+green   = "#98A898"
+yellow  = "#B5AB95"
+blue    = "#95A2B5"
+magenta = "#A895B5"
+cyan    = "#95ABB5"
+white   = "#F0F0F0"

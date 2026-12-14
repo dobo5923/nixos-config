@@ -2,7 +2,7 @@
 
 let
   # Статические конфиги X11-райса: bspwm, sxhkd, polybar, picom, rofi,
-  # dunst, kitty, fastfetch, обои и скрипты трея/меню.
+  # dunst, conky, alacritty, fastfetch, обои и скрипты трея/меню.
   assets = ./assets/rice-gray;
 in
 {
@@ -14,6 +14,5 @@ in
     # Пути, которые программы ищут сами.
     "bspwm/bspwmrc".source = assets + "/bspwm/bspwmrc";
     "sxhkd/sxhkdrc".source = assets + "/sxhkd/sxhkdrc";
-    "kitty-grey/kitty.conf".source = assets + "/kitty.conf";
   };
 }

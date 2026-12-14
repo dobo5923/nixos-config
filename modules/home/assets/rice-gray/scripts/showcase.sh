@@ -25,12 +25,12 @@ bspc rule -a rice-info state=floating border=off sticky=on \
 bspc rule -a rice-conf state=floating border=off sticky=on \
   rectangle="780x320+$((W - 780 - 44))+$((H - 320 - 92))"
 
-kitty --class rice-info --title graphite --config "$cfg/kitty.conf" \
-  sh -c "fastfetch --config '$cfg/fastfetch.jsonc'; exec sleep infinity" \
+alacritty --config-file "$cfg/alacritty.toml" --class rice-info \
+  -e sh -c "fastfetch --config '$cfg/fastfetch.jsonc'; exec sleep infinity" \
   >/dev/null 2>&1 &
 
 sleep 0.4
 
-kitty --class rice-conf --title config --config "$cfg/kitty.conf" \
-  sh -c "sed -n '1,20p' '$cfg/bspwm/bspwmrc'; printf '\n\033[38;5;245mdobo@nixos\033[0m \033[38;5;250m~\033[0m %% '; exec sleep infinity" \
+alacritty --config-file "$cfg/alacritty.toml" --class rice-conf \
+  -e sh -c "sed -n '1,20p' '$cfg/bspwm/bspwmrc'; printf '\n\033[38;5;245mdobo@nixos\033[0m \033[38;5;250m~\033[0m %% '; exec sleep infinity" \
   >/dev/null 2>&1 &
