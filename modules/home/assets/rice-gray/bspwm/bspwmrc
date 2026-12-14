@@ -6,6 +6,9 @@
 unset WAYLAND_DISPLAY
 export XDG_CURRENT_DESKTOP=bspwm
 export XDG_SESSION_DESKTOP=bspwm
+export XDG_SESSION_TYPE=x11
+# Qt-приложения (throne и т.п.) — строго xcb, wayland-дисплея в сессии нет
+export QT_QPA_PLATFORM=xcb
 export GTK_THEME=adw-gtk3-dark
 
 # --- рабочие столы -------------------------------------------------------

@@ -648,6 +648,11 @@ binds {
 }
 prefer-no-csd
 
+// Qt-приложения нативно под Wayland, с откатом на xcb/XWayland
+environment {
+    QT_QPA_PLATFORM "wayland;xcb"
+}
+
 // Размытие фона окон/слоёв (было в config/monolith-shell.kdl)
 blur {
     passes 3

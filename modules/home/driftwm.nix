@@ -460,6 +460,8 @@ in
       env = {
         QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
         MOZ_ENABLE_WAYLAND = "1";
+        # Qt-приложения нативно под Wayland, с откатом на xcb/XWayland
+        QT_QPA_PLATFORM = "wayland;xcb";
       };
 
       input.keyboard = {
