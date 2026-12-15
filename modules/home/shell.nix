@@ -124,6 +124,8 @@
       # XDG_SESSION_DESKTOP у X11-сессии NixOS — "none+bspwm", поэтому подстрока.
       if [ "$XDG_SESSION_TYPE" = "x11" ] || [[ "$XDG_SESSION_DESKTOP" = *bspwm* ]]; then
         alias fastfetch='fastfetch --config ~/.config/rice-gray/fastfetch.jsonc'
+      elif [ "$XDG_SESSION_DESKTOP" = "niri-sharki" ]; then
+        alias fastfetch='fastfetch --config ~/.config/rice-sharki/fastfetch.jsonc'
       fi
     '';
   };

@@ -15,6 +15,7 @@
     ../../modules/system/wm.nix
     ../../modules/system/rice-gray.nix
     ../../modules/system/rice-amber.nix
+    ../../modules/system/rice-sharki.nix
     ../../modules/system/programs.nix
     ../../modules/system/services.nix
     ../../modules/system/fonts.nix

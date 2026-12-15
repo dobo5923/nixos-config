@@ -1,0 +1,44 @@
+# Sharki — светлый терминал-карточка райса.
+# Фон #f3f3f3, текст #564e51, акценты #9f7884 / #d96a8c.
+
+[font]
+normal.family = "CozetteVector"
+size = 18.5
+
+[window]
+opacity = 1.0
+decorations = "none"
+dynamic_padding = false
+
+[window.padding]
+x = 44
+y = 40
+
+[cursor]
+style = { shape = "Beam", blinking = "Off" }
+
+[colors]
+primary = { background = "#f3f3f3", foreground = "#564e51" }
+cursor = { text = "#f3f3f3", cursor = "#9f7884" }
+vi_mode_cursor = { text = "#f3f3f3", cursor = "#d96a8c" }
+selection = { text = "#f3f3f3", background = "#d96a8c" }
+
+[colors.normal]
+black   = "#3c3c3c"
+red     = "#d96a8c"
+green   = "#9aa88f"
+yellow  = "#c9a98a"
+blue    = "#8f9db0"
+magenta = "#9f7884"
+cyan    = "#8fa3a8"
+white   = "#a7a7a7"
+
+[colors.bright]
+black   = "#564e51"
+red     = "#e58aa4"
+green   = "#b0bea4"
+yellow  = "#d9bd9f"
+blue    = "#a6b4c7"
+magenta = "#b9919d"
+cyan    = "#a5b9be"
+white   = "#fefefe"

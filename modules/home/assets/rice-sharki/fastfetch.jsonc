@@ -1,0 +1,26 @@
+// Sharki — карточка системы с пиксельным лого-шарком.
+// Логотип — ANSI half-block арт, сгенерированный из референса.
+{
+  "logo": {
+    "type": "file",
+    "source": "~/.config/rice-sharki/fastfetch-logo.ansi",
+    "padding": { "top": 0, "right": 2 },
+    "preserveAspectRatio": true
+  },
+  "display": {
+    "separator": "  →  ",
+    "color": {
+      "keys": "#d96a8c",
+      "title": "#9f7884",
+      "output": "#564e51"
+    }
+  },
+  "modules": [
+    { "type": "os", "key": "▲", "format": "{name} {version}" },
+    { "type": "packages", "key": "◈", "combined": true },
+    { "type": "shell", "key": ">_" },
+    { "type": "wm", "key": "▣" },
+    { "type": "terminal", "key": ">_" },
+    { "type": "colors", "symbol": "circle", "paddingLeft": 1 }
+  ]
+}

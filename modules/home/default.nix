@@ -12,6 +12,7 @@
     ./driftwm.nix
     ./rice-gray.nix
     ./rice-amber.nix
+    ./rice-sharki.nix
     ./emacs.nix
     ./dotfiles.nix
   ];
@@ -23,6 +24,10 @@
   programs.home-manager.enable = true;
 
   home.packages = with pkgs; [
+      (python3.withPackages (ps: with ps; [
+          tkinter
+          # сюда можно дописать другие пакеты, например: requests, numpy
+        ]))
     nerd-fonts.jetbrains-mono
   ];
 }

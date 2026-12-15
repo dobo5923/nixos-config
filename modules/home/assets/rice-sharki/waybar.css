@@ -1,0 +1,128 @@
+/* Sharki — light pixel bar: #f3f3f3 surface, #9f7884 pink border, #333 hard shadow */
+@define-color surface #f3f3f3;
+@define-color canvas  #fefefe;
+@define-color pink    #d96a8c;
+@define-color pale    #fce7e2;
+@define-color border  #9f7884;
+@define-color fg      #564e51;
+@define-color muted   #a09092;
+@define-color shadow  #333333;
+
+* {
+  font-family: "Cozette", "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+  font-weight: normal;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  transition: none;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+window#waybar {
+  background: transparent;
+  color: @fg;
+}
+
+/* Внутренняя плашка бара; нижний отступ оставляет место жёсткой тени. */
+window#waybar > box {
+  background: @surface;
+  border: 2px solid @border;
+  box-shadow: 10px 10px 0 0 @shadow;
+  margin: 0 10px 14px 0;
+  min-height: 56px;
+  padding: 0 8px;
+}
+
+#cpu,
+#memory,
+#pulseaudio,
+#mpris,
+#clock {
+  background: transparent;
+  color: @fg;
+  padding: 0 10px;
+}
+
+#cpu {
+  color: @fg;
+  padding-left: 12px;
+}
+
+#memory {
+  color: @muted;
+}
+
+/* Центральные плавники-воркспейсы */
+#workspaces {
+  background: transparent;
+  padding: 0 6px;
+}
+
+#workspaces button {
+  background: transparent;
+  color: @pale;
+  padding: 0 5px;
+  min-width: 10px;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+#workspaces button.occupied {
+  color: @pink;
+}
+
+#workspaces button.visible {
+  color: @pink;
+}
+
+#workspaces button.active {
+  color: @pink;
+  font-weight: bold;
+}
+
+#workspaces button.empty {
+  color: #e8c9ce;
+}
+
+#workspaces button.urgent {
+  color: @border;
+}
+
+#workspaces button:hover {
+  color: @border;
+}
+
+#pulseaudio {
+  color: @fg;
+}
+
+#pulseaudio.muted {
+  color: @muted;
+}
+
+#mpris {
+  color: @muted;
+  font-size: 12px;
+  padding: 0 12px;
+}
+
+#clock {
+  color: @fg;
+  padding: 0 12px 0 10px;
+}
+
+tooltip {
+  background: @surface;
+  border: 2px solid @border;
+  border-radius: 0;
+  padding: 4px;
+}
+
+tooltip label {
+  color: @fg;
+  padding: 4px 8px;
+}

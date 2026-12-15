@@ -1,0 +1,76 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 76,
+  "spacing": 0,
+  "margin-top": 20,
+  "margin-left": 36,
+  "margin-right": 28,
+  "gtk-layer-shell": true,
+  "reload_style_on_change": true,
+
+  "modules-left": ["memory", "cpu"],
+  "modules-center": ["niri/workspaces"],
+  "modules-right": ["pulseaudio", "mpris", "clock"],
+
+  "cpu": {
+    "format": "{usage} 󰘚",
+    "interval": 2,
+    "tooltip": false,
+    "on-click": "sharki-showcase"
+  },
+
+  "memory": {
+    "format": "{percentage} 󰍛",
+    "interval": 5,
+    "tooltip": false
+  },
+
+  "niri/workspaces": {
+    "format": "▲",
+    "on-click": "activate"
+  },
+
+  "pulseaudio": {
+    "format": "{volume} {icon}",
+    "format-muted": "mute 󰝟",
+    "format-icons": {
+      "default": ["󰕿", "󰖀", "󰕾"]
+    },
+    "scroll-step": 5,
+    "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "on-click-right": "pavucontrol",
+    "tooltip": false
+  },
+
+  "mpris": {
+    "format": "{title}",
+    "format-paused": "⏸ {title}",
+    "max-length": 38,
+    "tooltip": false,
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctl next",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous"
+  },
+
+  "clock": {
+    "format": "{:%H:%M} 󰥔",
+    "format-alt": "{:%a, %d %b} 󰥔",
+    "tooltip": true,
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "mode-mon-col": 3,
+      "weeks-pos": "right",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#d96a8c'><b>{}</b></span>",
+        "days": "<span color='#564e51'><b>{}</b></span>",
+        "weeks": "<span color='#9f7884'><b>W{}</b></span>",
+        "weekdays": "<span color='#9f7884'><b>{}</b></span>",
+        "today": "<span color='#d96a8c'><b><u>{}</u></b></span>"
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+/* Sharki — светлое меню-карточка #f3f3f3, рамка #9f7884, тень #333333 */
+configuration {
+    font: "Cozette 14";
+    show-icons: false;
+    disable-history: false;
+    display-drun: "Applications";
+    drun-display-format: "{name}";
+    modi: "drun,run";
+}
+
+* {
+    bg: #f3f3f3;
+    fg: #564e51;
+    fg-dim: #a09092;
+    accent: #d96a8c;
+    rose: #9f7884;
+    shadow: #333333;
+    background-color: @bg;
+    text-color: @fg;
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+
+window {
+    width: 556px;
+    padding: 40px;
+    border: 2px;
+    border-color: @rose;
+    border-radius: 0;
+    background-color: @bg;
+    margin: 16px;
+}
+
+mainbox {
+    spacing: 14px;
+    padding: 0;
+}
+
+inputbar {
+    background-color: @fg-dim;
+    padding: 0;
+    spacing: 0;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    background-color: @accent;
+    text-color: @bg;
+    padding: 10px 14px;
+}
+
+entry {
+    background-color: @fg-dim;
+    text-color: #333333;
+    placeholder: "Search...";
+    placeholder-color: #333333;
+    padding: 10px 14px;
+    cursor: text;
+}
+
+listview {
+    lines: 8;
+    columns: 1;
+    spacing: 4px;
+    padding: 4px 0;
+    scrollbar: false;
+    dynamic: true;
+    background-color: @bg;
+}
+
+element {
+    padding: 8px 12px;
+    border-radius: 0;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: @fg;
+}
+
+element selected.normal {
+    background-color: @accent;
+    text-color: @bg;
+}
+
+element-text {
+    text-color: inherit;
+    background-color: inherit;
+}
+
+element-icon {
+    size: 0;
+}
