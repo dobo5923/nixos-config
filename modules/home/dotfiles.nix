@@ -1,8 +1,9 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 
 let
   # Путь к статичным конфигам приложений.
   cfg = ./assets;
+  seed = import ./lib/seed-file.nix { inherit pkgs; };
 in
 {
   # Терминал kitty (конфиг). Тема (current-theme.conf) генерируется
@@ -13,8 +14,20 @@ in
   # Alacritty целиком (конфиг, цвета, тема noctalia)
   xdg.configFile."alacritty".source = cfg + "/alacritty";
 
-  # Fastfetch: основной профиль и варианты для -c
-  xdg.configFile."fastfetch".source = cfg + "/fastfetch";
+  # Fastfetch: каталог должен быть живым (не симлинком в стор), потому что Monolith
+  # переписывает config.jsonc и monolith-*.jsonc из Settings -> Fastfetchlings.
+  # Декларативные файлы копируются в ~/.config/fastfetch при активации; если Nix-файл
+  # не менялся, правки Monolith сохраняются.
+  home.activation.monolithFastfetchFiles = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if [ -L "$HOME/.config/fastfetch" ]; then
+      ${pkgs.coreutils}/bin/rm -f "$HOME/.config/fastfetch"
+    fi
+    ${pkgs.coreutils}/bin/mkdir -p "$HOME/.config/fastfetch"
+    for f in ${cfg + "/fastfetch"}/*; do
+      [ -f "$f" ] || continue
+      run ${seed}/bin/monolith-nix-seed "$f" "$HOME/.config/fastfetch/$(basename "$f")"
+    done
+  '';
 
   # btop. Внимание: btop сохраняет настройки из своего UI при выходе —
   # с симлинком из store они не сохранятся, менять конфиг теперь в nix.

@@ -1,4 +1,4 @@
-/* Sharki — светлое меню-карточка #f3f3f3, рамка #9f7884, тень #333333 */
+/* Sharki — светлое меню-карточка #dcd5d1, рамка #8f757d, тень #373134 */
 configuration {
     font: "Cozette 14";
     show-icons: false;
@@ -9,12 +9,12 @@ configuration {
 }
 
 * {
-    bg: #f3f3f3;
-    fg: #564e51;
-    fg-dim: #a09092;
-    accent: #d96a8c;
-    rose: #9f7884;
-    shadow: #333333;
+    bg: #dcd5d1;
+    fg: #4b4447;
+    fg-dim: #81777a;
+    accent: #a86b7c;
+    rose: #8f757d;
+    shadow: #373134;
     background-color: @bg;
     text-color: @fg;
     border: 0;
@@ -52,9 +52,9 @@ prompt {
 
 entry {
     background-color: @fg-dim;
-    text-color: #333333;
+    text-color: #463f42;
     placeholder: "Search...";
-    placeholder-color: #333333;
+    placeholder-color: #4b4447;
     padding: 10px 14px;
     cursor: text;
 }

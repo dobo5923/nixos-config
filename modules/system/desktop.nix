@@ -40,9 +40,11 @@
   # KDE Plasma 6
   services.desktopManager.plasma6.enable = true;
 
-  # Тёмная GTK-тема для всех сессий: переменная перекрывает настройки
-  # и в niri/driftwm, и в Plasma (которая иначе навязывает светлую Breeze).
-  environment.sessionVariables.GTK_THEME = "adw-gtk3-dark";
+  # Глобальный GTK_THEME убран: он перекрывал тему, которую Monolith
+  # (Settings → Colours) пишет в settings.ini/gtk.css и gsettings.
+  # Тёмная база остаётся в декларативных gtk settings.ini/dconf, а для Plasma
+  # отдельный env-скрипт сессии (см. modules/home/theme.nix), чтобы она не
+  # навязывала светлую Breeze остальным приложениям.
 
   # Hyprlock (экран блокировки)
   programs.hyprlock.enable = true;

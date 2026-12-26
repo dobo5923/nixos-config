@@ -106,11 +106,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796818775,
-        "narHash": "sha256-AYiPzp96YrMaWB8hwo7Zsl4LKYL/o3Ri5iwcbgrU1Ik=",
+        "lastModified": 1798110089,
+        "narHash": "sha256-uu1S+iWYpjnFmoC2NAAF+Wpo4U4ISdE0MRzgZ5GDq3o=",
         "owner": "apolloKapa",
         "repo": "monolith",
-        "rev": "9cae57c1224fb024024d27247c86580a2c13d751",
+        "rev": "6147c48daeded356a3c7175d558aba9f0c591cdf",
         "type": "github"
       },
       "original": {

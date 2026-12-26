@@ -1,12 +1,12 @@
-/* Sharki — light pixel bar: #f3f3f3 surface, #9f7884 pink border, #333 hard shadow */
-@define-color surface #f3f3f3;
-@define-color canvas  #fefefe;
-@define-color pink    #d96a8c;
-@define-color pale    #fce7e2;
-@define-color border  #9f7884;
-@define-color fg      #564e51;
-@define-color muted   #a09092;
-@define-color shadow  #333333;
+/* Sharki — приглушённый пиксельный бар: #dcd5d1 surface, #8f757d border */
+@define-color surface #dcd5d1;
+@define-color canvas  #d7d0cc;
+@define-color pink    #a86b7c;
+@define-color pale    #cfc0c3;
+@define-color border  #8f757d;
+@define-color fg      #4b4447;
+@define-color muted   #81777a;
+@define-color shadow  #373134;
 
 * {
   font-family: "Cozette", "JetBrainsMono Nerd Font", monospace;
@@ -27,11 +27,11 @@ window#waybar {
   color: @fg;
 }
 
-/* Внутренняя плашка бара; нижний отступ оставляет место жёсткой тени. */
+/* Внутренняя плашка бара; нижний отступ оставляет место мягкой жёсткой тени. */
 window#waybar > box {
   background: @surface;
   border: 2px solid @border;
-  box-shadow: 10px 10px 0 0 @shadow;
+  box-shadow: 10px 10px 0 0 rgba(55, 49, 52, 0.55);
   margin: 0 10px 14px 0;
   min-height: 56px;
   padding: 0 8px;
@@ -39,9 +39,14 @@ window#waybar > box {
 
 #cpu,
 #memory,
+#bluetooth,
+#network,
 #pulseaudio,
+#battery,
+#tray,
 #mpris,
-#clock {
+#clock,
+#custom-power {
   background: transparent;
   color: @fg;
   padding: 0 10px;
@@ -85,7 +90,7 @@ window#waybar > box {
 }
 
 #workspaces button.empty {
-  color: #e8c9ce;
+  color: #b9aab0;
 }
 
 #workspaces button.urgent {
@@ -96,12 +101,72 @@ window#waybar > box {
   color: @border;
 }
 
+#bluetooth {
+  color: @muted;
+}
+
+#bluetooth.connected {
+  color: @pink;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+  color: @muted;
+}
+
+#network {
+  color: @fg;
+}
+
+#network.disconnected,
+#network.disabled {
+  color: @muted;
+}
+
 #pulseaudio {
   color: @fg;
 }
 
 #pulseaudio.muted {
   color: @muted;
+}
+
+#battery {
+  color: @fg;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: @border;
+}
+
+#battery.warning:not(.charging) {
+  color: @pink;
+}
+
+#battery.critical:not(.charging) {
+  color: @pink;
+  font-weight: bold;
+}
+
+/* Системный трей: nm-applet, blueman-applet, pasystray, udiskie */
+#tray {
+  padding: 0 8px 0 6px;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+  background: @pale;
+}
+
+#tray menu {
+  background: @surface;
+  color: @fg;
+  border: 2px solid @border;
 }
 
 #mpris {
@@ -113,6 +178,15 @@ window#waybar > box {
 #clock {
   color: @fg;
   padding: 0 12px 0 10px;
+}
+
+#custom-power {
+  color: @border;
+  padding: 0 12px 0 6px;
+}
+
+#custom-power:hover {
+  color: @pink;
 }
 
 tooltip {

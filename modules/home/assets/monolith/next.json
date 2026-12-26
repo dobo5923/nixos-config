@@ -1,0 +1,154 @@
+{
+  "bar": {
+    "tray": {
+      "apps": {
+        "known": {
+          "blueman": "blueman",
+          "Throne": "Throne",
+          "TelegramDesktop": "TelegramDesktop",
+          "le-chat-desktop_status_icon_1": "le-chat-desktop_status_icon_1",
+          "flameshot": "flameshot",
+          "obs": "obs",
+          "steam": "Steam",
+          "qBittorrent": "qBittorrent",
+          "vesktop_status_icon_1": "vesktop_status_icon_1",
+          "pasystray": "pasystray",
+          "nm-applet": "Сеть"
+        }
+      }
+    },
+    "style": "solid",
+    "look": "glass",
+    "outline": "subtle",
+    "powerLook": "nixos",
+    "show": "always",
+    "powerColour": "accent"
+  },
+  "general": {
+    "language": "auto"
+  },
+  "theme": {
+    "palette": "",
+    "style": "liquid",
+    "blur": false,
+    "transparency": true,
+    "shadow": {
+      "on": true
+    },
+    "glass": {
+      "material": "tinted",
+      "frost": 35
+    },
+    "mode": "dark",
+    "panelOpacity": 0.75,
+    "font": "Google Sans"
+  },
+  "dock": {
+    "enabled": false,
+    "show": "always",
+    "exclusive": false,
+    "onTop": false
+  },
+  "welcome": {
+    "done": true
+  },
+  "wallpaper": {
+    "path": "/home/dobo/Pictures/Wallpapers/screenshot.png",
+    "tab": "pictures",
+    "online": "",
+    "screens": {}
+  },
+  "search": {
+    "terminal": "foot"
+  },
+  "widgets": {
+    "items": [
+      {
+        "id": "c1a2656a942c0",
+        "type": "clock",
+        "face": "stretched",
+        "x": 0.05000000074505806,
+        "y": 0.07999999821186066,
+        "w": 300,
+        "h": 280,
+        "screen": "eDP-1",
+        "dh": 1080.0
+      },
+      {
+        "id": "m1a2656a942c1",
+        "type": "media",
+        "face": "simpleLyrics",
+        "x": 0.05000000074505806,
+        "y": 0.800000011920929,
+        "w": 700,
+        "h": 120,
+        "screen": "eDP-1",
+        "dh": 1080.0
+      },
+      {
+        "id": "w1a2656a942c2",
+        "type": "weather",
+        "face": "round",
+        "x": 0.8799999952316284,
+        "y": 0.07999999821186066,
+        "w": 110,
+        "h": 220,
+        "screen": "eDP-1",
+        "dh": 1080.0
+      },
+      {
+        "id": "b1a2656a942c3",
+        "type": "battery",
+        "face": "circle",
+        "x": 0.8600000143051147,
+        "y": 0.44999998807907104,
+        "w": 150,
+        "h": 150,
+        "screen": "eDP-1",
+        "dh": 1080.0
+      }
+    ],
+    "snap": false
+  },
+  "quick": {
+    "lastTool": "draw",
+    "big": false,
+    "max": false,
+    "enabled": false
+  },
+  "notifications": {
+    "style": "corner",
+    "throw": "rip",
+    "tone": "chime",
+    "dnd": false
+  },
+  "nightlight": {
+    "enabled": false
+  },
+  "idle": {
+    "enabled": false
+  },
+  "launches": {
+    "xfce4-about": 2,
+    "vim": 1,
+    "ai_mistral_lechat": 1
+  },
+  "apps": {
+    "kitty": true,
+    "gtk": true,
+    "qt": true
+  },
+  "fastfetch": {
+    "defaultColors": false
+  },
+  "status": {
+    "autohide": false
+  },
+  "software": {
+    "appimagesKeep": false
+  },
+  "gaming": {
+    "session": null,
+    "overlay": false
+  }
+}

@@ -3,6 +3,7 @@
 {
   imports = [
     ./shell.nix
+    ./monolith.nix
     ./cli.nix
     ./terminal.nix
     ./hyprland.nix
@@ -13,8 +14,10 @@
     ./rice-gray.nix
     ./rice-amber.nix
     ./rice-sharki.nix
+    ./rice-caelestia.nix
     ./emacs.nix
     ./dotfiles.nix
+    ./psvr.nix
   ];
 
   home.username = "dobo";

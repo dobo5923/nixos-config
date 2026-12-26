@@ -1,5 +1,5 @@
-# Sharki — светлый терминал-карточка райса.
-# Фон #f3f3f3, текст #564e51, акценты #9f7884 / #d96a8c.
+# Sharki — мягкий светлый терминал-карточка райса.
+# Фон #dcd5d1, текст #4b4447, приглушённые акценты #8f757d / #a86b7c.
 
 [font]
 normal.family = "CozetteVector"
@@ -18,27 +18,27 @@ y = 40
 style = { shape = "Beam", blinking = "Off" }
 
 [colors]
-primary = { background = "#f3f3f3", foreground = "#564e51" }
-cursor = { text = "#f3f3f3", cursor = "#9f7884" }
-vi_mode_cursor = { text = "#f3f3f3", cursor = "#d96a8c" }
-selection = { text = "#f3f3f3", background = "#d96a8c" }
+primary = { background = "#dcd5d1", foreground = "#4b4447" }
+cursor = { text = "#dcd5d1", cursor = "#8f757d" }
+vi_mode_cursor = { text = "#dcd5d1", cursor = "#a86b7c" }
+selection = { text = "#dcd5d1", background = "#a86b7c" }
 
 [colors.normal]
-black   = "#3c3c3c"
-red     = "#d96a8c"
-green   = "#9aa88f"
-yellow  = "#c9a98a"
-blue    = "#8f9db0"
-magenta = "#9f7884"
-cyan    = "#8fa3a8"
-white   = "#a7a7a7"
+black   = "#463f42"
+red     = "#a86b7c"
+green   = "#929d8b"
+yellow  = "#b7a087"
+blue    = "#8894a3"
+magenta = "#8f757d"
+cyan    = "#849396"
+white   = "#a9a2a0"
 
 [colors.bright]
-black   = "#564e51"
-red     = "#e58aa4"
-green   = "#b0bea4"
-yellow  = "#d9bd9f"
-blue    = "#a6b4c7"
-magenta = "#b9919d"
-cyan    = "#a5b9be"
-white   = "#fefefe"
+black   = "#4b4447"
+red     = "#b77d8c"
+green   = "#a3ae9c"
+yellow  = "#c2ac94"
+blue    = "#99a4b0"
+magenta = "#a68c94"
+cyan    = "#96a4a7"
+white   = "#c8c1be"

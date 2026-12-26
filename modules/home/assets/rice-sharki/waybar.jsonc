@@ -11,7 +11,7 @@
 
   "modules-left": ["memory", "cpu"],
   "modules-center": ["niri/workspaces"],
-  "modules-right": ["pulseaudio", "mpris", "clock"],
+  "modules-right": ["bluetooth", "network", "pulseaudio", "battery", "tray", "mpris", "clock", "custom/power"],
 
   "cpu": {
     "format": "{usage} 󰘚",
@@ -31,6 +31,28 @@
     "on-click": "activate"
   },
 
+  "bluetooth": {
+    "format": "󰂯",
+    "format-disabled": "󰂲",
+    "format-off": "󰂲",
+    "format-connected": "󰂱 {num_connections}",
+    "tooltip-format": "{controller_address} {status}\n{num_connections} connected",
+    "on-click": "sh -c '$HOME/.config/rice-sharki/scripts/bt-menu.sh'",
+    "on-click-right": "blueman-manager"
+  },
+
+  "network": {
+    "format-wifi": "󰤨 {signalStrength}%",
+    "format-ethernet": "󰈀",
+    "format-linked": "󰈁",
+    "format-disconnected": "󰤭",
+    "format-disabled": "󰤭",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\nIP: {ipaddr}\nGw: {gwaddr}",
+    "tooltip-format-ethernet": "IP: {ipaddr}",
+    "on-click": "sh -c '$HOME/.config/rice-sharki/scripts/wifi-menu.sh'",
+    "on-click-right": "nm-connection-editor"
+  },
+
   "pulseaudio": {
     "format": "{volume} {icon}",
     "format-muted": "mute 󰝟",
@@ -41,6 +63,25 @@
     "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
     "on-click-right": "pavucontrol",
     "tooltip": false
+  },
+
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰂄 {capacity}%",
+    "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "interval": 30,
+    "on-click": "sh -c '$HOME/.config/rice-sharki/scripts/powermenu.sh'",
+    "tooltip-format": "{timeTo} · {power}W"
+  },
+
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
   },
 
   "mpris": {
@@ -65,12 +106,19 @@
       "weeks-pos": "right",
       "on-scroll": 1,
       "format": {
-        "months": "<span color='#d96a8c'><b>{}</b></span>",
-        "days": "<span color='#564e51'><b>{}</b></span>",
-        "weeks": "<span color='#9f7884'><b>W{}</b></span>",
-        "weekdays": "<span color='#9f7884'><b>{}</b></span>",
-        "today": "<span color='#d96a8c'><b><u>{}</u></b></span>"
+        "months": "<span color='#a86b7c'><b>{}</b></span>",
+        "days": "<span color='#4b4447'><b>{}</b></span>",
+        "weeks": "<span color='#8f757d'><b>W{}</b></span>",
+        "weekdays": "<span color='#8f757d'><b>{}</b></span>",
+        "today": "<span color='#a86b7c'><b><u>{}</u></b></span>"
       }
     }
+  },
+
+  "custom/power": {
+    "format": "⏻",
+    "tooltip": true,
+    "tooltip-format": "Power menu",
+    "on-click": "sh -c '$HOME/.config/rice-sharki/scripts/powermenu.sh'"
   }
 }

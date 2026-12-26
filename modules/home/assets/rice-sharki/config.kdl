@@ -1,6 +1,6 @@
 // Sharki — светлый пиксельный райс для niri.
-// Палитра: canvas #fefefe, surface #f3f3f3, rose #9f7884,
-// accent #d96a8c, ink #564e51, hard-shadow #333333.
+// Палитра (спокойная, неяркая): canvas #d7d0cc, surface #dcd5d1, rose #8f757d,
+// accent #a86b7c, ink #4b4447, мягкая тень #37313499.
 // Отдельная сессия в ly: niri-sharki (см. modules/system/rice-sharki.nix).
 
 input {
@@ -28,7 +28,7 @@ layout {
     gaps 16
     center-focused-column "never"
     always-center-single-column
-    background-color "#fefefe"
+    background-color "#d7d0cc"
 
     preset-column-widths {
         proportion 0.33333
@@ -51,9 +51,9 @@ layout {
     border {
         on
         width 2
-        active-color "#9f7884"
-        inactive-color "#9f7884"
-        urgent-color "#d96a8c"
+        active-color "#8f757d"
+        inactive-color "#8f757d"
+        urgent-color "#a86b7c"
     }
 
     shadow {
@@ -61,7 +61,7 @@ layout {
         softness 0
         spread 0
         offset x=10 y=10
-        color "#333333ff"
+        color "#37313499"
     }
 
     struts {
@@ -109,7 +109,7 @@ window-rule {
     open-floating true
     default-floating-position x=1166 y=215 relative-to="top-left"
     default-column-width { fixed 689; }
-    default-window-height { fixed 392; }
+    default-window-height { fixed 440; }
 }
 
 window-rule {

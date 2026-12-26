@@ -16,10 +16,10 @@ case "${1:-}" in
     ;;
 esac
 
-# У fastfetch-карточки больше вертикальные отступы: контент центрирован.
+# У fastfetch-карточки логотип 23x13 (нативная пиксельная сетка).
 if [ "$1" = "ff" ]; then
   exec alacritty --config-file "$AL" --class "$cls" --title "sharki-$1" \
-    -o window.padding.x=52 -o window.padding.y=62 -e "$script"
+    -o window.padding.x=48 -o window.padding.y=26 -e "$script"
 fi
 
 exec alacritty --config-file "$AL" --class "$cls" --title "sharki-$1" -e "$script"

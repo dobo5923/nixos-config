@@ -58,6 +58,7 @@
     xdg-utils
     flatpak
     nh
+    unar
     # --- Wayland / десктоп-утилиты ---
     waybar
     wofi
@@ -81,7 +82,7 @@
     noctalia
     matugen
     gnome-tweaks
-
+    catfish
 
     # --- GNOME extensions ---
     gnomeExtensions.user-themes
@@ -110,11 +111,13 @@
     # --- Игры / прочее ---
     inputs.quadra.packages.${pkgs.stdenv.hostPlatform.system}.quadra
     lutris
-    steam
+    bottles
+    #steam
     epic-games-launcher
     steam-run
     supertuxkart
     cloudflare-warp
     gparted-full
+    ryzenadj
   ];
 }

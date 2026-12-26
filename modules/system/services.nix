@@ -13,6 +13,10 @@
   services.udev.packages = with pkgs; [
     foo2zjs
   ];
+  services.xserver = {
+    enable = true;
+    desktopManager.xfce.enable = true;
+  };
 
   # Питание
   services.power-profiles-daemon.enable = true;

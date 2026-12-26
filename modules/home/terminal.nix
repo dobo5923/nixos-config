@@ -1,6 +1,9 @@
 { pkgs, ... }:
 
 {
+  # Терминал по умолчанию для exec-terminal и программ, читающих $TERMINAL.
+  home.sessionVariables.TERMINAL = "foot";
+
   # 6. Терминал foot (Tokyo Night)
   programs.foot = {
     enable = true;
@@ -10,6 +13,8 @@
         font = "JetBrainsMono Nerd Font:size=11";
         pad = "12x12 center";
         dpi-aware = "no";
+        # Цвета Monolith (Settings → Colours) пишутся в colors.ini; файл создаётся при активации.
+        include = "~/.config/foot/colors.ini";
       };
 
       cursor = {

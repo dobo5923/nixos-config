@@ -16,10 +16,12 @@
     ../../modules/system/rice-gray.nix
     ../../modules/system/rice-amber.nix
     ../../modules/system/rice-sharki.nix
+    ../../modules/system/rice-caelestia.nix
     ../../modules/system/programs.nix
     ../../modules/system/services.nix
     ../../modules/system/fonts.nix
     ../../modules/system/packages.nix
+    ../../modules/system/psvr.nix
   ];
 
   # This option defines the first version of NixOS you have installed on this

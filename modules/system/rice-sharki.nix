@@ -52,6 +52,7 @@ in
   # Уведомления, bluetooth и автоподключение флешек (часть уже включена
   # rice-gray, NixOS дедуплицирует модули).
   services.blueman.enable = true;
+  services.udisks2.enable = true;
 
   environment.systemPackages = with pkgs; [
     # терминал, лаунчер, бар, уведомления, блокировка
@@ -78,6 +79,8 @@ in
     pavucontrol
     blueman
     networkmanagerapplet
+    pasystray
+    udiskie
     polkit_gnome
   ];
 }

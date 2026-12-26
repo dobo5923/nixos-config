@@ -4,12 +4,12 @@ import shutil
 import sys
 import time
 
-BG = (243, 243, 243)
-FG = (86, 78, 81)
-MUTED = (160, 144, 146)
-ROSE = (159, 120, 132)
-PINK = (217, 106, 140)
-PALE = (252, 231, 226)
+BG = (220, 213, 209)
+FG = (75, 68, 71)
+MUTED = (129, 119, 122)
+ROSE = (143, 117, 125)
+PINK = (168, 107, 124)
+PALE = (207, 192, 195)
 
 TRACKS = [
     ("Playboi Carti", "Right Now", "Die Lit", "3:27"),

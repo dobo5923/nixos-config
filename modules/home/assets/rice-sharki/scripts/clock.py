@@ -5,7 +5,7 @@ import sys
 import time
 from datetime import datetime
 
-FG = (159, 120, 132)  # #9f7884
+FG = (160, 132, 140)  # #a0848c
 
 # Компактные 3x5-глифы в духе 7-сегментных цифр с референса.
 GLYPHS = {
@@ -52,7 +52,7 @@ def render_clock(text, cols, rows):
 
     date = datetime.now().strftime("%Y-%m-%d")
     dx = max(0, (cols - len(date)) // 2)
-    out.append("\x1b[%d;%dH\x1b[38;2;159;120;132m%s\x1b[0m" % (y0 + heights + 2, dx + 1, date))
+    out.append("\x1b[%d;%dH\x1b[38;2;143;117;125m%s\x1b[0m" % (y0 + heights + 2, dx + 1, date))
     sys.stdout.write("".join(out))
     sys.stdout.flush()
 

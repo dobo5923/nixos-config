@@ -38,3 +38,39 @@ ship "что сделал"   # закоммитить и запушить
 Композитор — [driftwm](https://github.com/malbiruk/driftwm), бар — [Monolith](https://github.com/apolloKapa/monolith).
 
 Секретов в репозитории нет: только конфиги и `hardware-configuration.nix` с UUID дисков.
+
+## Monolith на NixOS
+
+Nix-конфиги остаются источником истины, но Settings у Monolith умеет менять
+конфиги композиторов, цвета, Fastfetch и т.п. Поэтому файлы, которые он пишет,
+живут как **живые копии декларативных баз**:
+
+- `driftwm`: `~/.config/driftwm/monolith/my-config.toml` — симлинк из Nix
+  (`modules/home/driftwm.nix`, `driftwmBase`), а `config.toml` собирает сам
+  Monolith из неё, `keymap.kdl` и `settings.json`. `keymap.kdl` при активации
+  копируется из декларативной карты в `driftwm.nix` и дальше редактируется из
+  Settings → Keyboard shortcuts. Кнопка «Reset to Monolith's» в Settings
+  заменяет карту дефолтами Monolith (бэкап остаётся как
+  `keymap.kdl.before-reset`); канонический набор биндов лежит в `driftwm.nix`.
+- `niri`: `~/.config/niri/config.kdl`, `config/keybinds.kdl`,
+  `config/workspaces.kdl` копируются из `modules/home/niri/*` при активации;
+  `config/monolith-shell.kdl` генерирует сам Monolith. Правки из Settings
+  сохраняются, пока соответствующий файл в Nix не изменён.
+- `fastfetch`, GTK `settings.ini`/`gtk.css`, `next.json` — так же: декларативная
+  база в репозитории, живая копия в `~/.config`. Если Nix-файл не менялся,
+  правки из UI переживают `hm`/rebuild. Если изменился — живой файл заменяется
+  (старый сохраняется рядом как `*.before-nix`).
+- `kitty.conf` и `foot.ini` остаются декларативными и подключают `colors.conf` /
+  `colors.ini`, которые пишет Monolith.
+- `hyprland.lua` тоже живая копия: если включить Monolith на Hyprland,
+  `monolith hyprland on` сможет дописать include.
+
+`modules/home/lib/seed-file.nix` — общий помощник этой синхронизации.
+`programs.monolith.settings` при этом не используется: он перезаписывал бы
+изменения из UI на каждом логине; вместо него база `next.json` лежит в
+`modules/home/assets/monolith/next.json`.
+
+Системные вещи (пакеты для Phone: `scrcpy`/`android-tools`, Mission Center,
+снятие глобального `GTK_THEME`, чтобы работали цвета GTK из Monolith) требуют
+`sudo nixos-rebuild switch --flake ~/nixos-config#nixos`; изменения только в
+home-модулях применяются через `hm`.
