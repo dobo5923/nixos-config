@@ -63,6 +63,7 @@
     flatpak
     nh
     unar
+    ventoy-full-qt
     # --- Wayland / десктоп-утилиты ---
     wofi
     fuzzel
