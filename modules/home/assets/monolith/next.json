@@ -17,121 +17,260 @@
         }
       }
     },
-    "style": "solid",
+    "style": "island",
     "look": "glass",
     "outline": "subtle",
     "powerLook": "nixos",
     "show": "always",
-    "powerColour": "accent"
+    "powerColour": "accent",
+    "margin": 10.0,
+    "height": 40.0
   },
   "general": {
     "language": "auto"
   },
   "theme": {
-    "palette": "",
+    "palette": "Tokyo Storm",
     "style": "liquid",
-    "blur": false,
+    "blur": true,
     "transparency": true,
     "shadow": {
-      "on": true
+      "on": true,
+      "strength": 1.15,
+      "softness": 0.85,
+      "distance": 10.0,
+      "sideways": 0.0,
+      "colour": "black"
     },
     "glass": {
       "material": "tinted",
       "frost": 35
     },
     "mode": "dark",
-    "panelOpacity": 0.75,
-    "font": "Google Sans"
+    "panelOpacity": 0.68,
+    "font": "Inter",
+    "blurOverFullscreen": true,
+    "blurStrength": 4.0,
+    "effects": {
+      "grain": true,
+      "edge": true
+    },
+    "animSpeed": 1.0,
+    "animIntensity": 1.15,
+    "smoothSailing": true,
+    "goodbyeStyle": "glow",
+    "radius": 16.0,
+    "continuousCorners": true,
+    "cornerSmoothing": 0.65
   },
   "dock": {
     "enabled": false,
     "show": "always",
-    "exclusive": false,
-    "onTop": false
+    "exclusive": true,
+    "onTop": false,
+    "position": "bottom",
+    "magnify": true,
+    "player": true,
+    "dots": true,
+    "border": true,
+    "size": 58.0,
+    "spacing": 5.0,
+    "opacity": 0.9
   },
   "welcome": {
     "done": true
   },
   "wallpaper": {
-    "path": "/home/dobo/Pictures/Wallpapers/screenshot.png",
+    "path": "/home/dobo/Pictures/Wallpapers/Rice/liquid-glass-city.png",
     "tab": "pictures",
     "online": "",
-    "screens": {}
+    "screens": {},
+    "liveSound": true,
+    "playlist": {
+      "on": true,
+      "mode": "every",
+      "minutes": 45.0,
+      "from": "pictures",
+      "order": "order",
+      "perScreen": false
+    },
+    "dir": "/home/dobo/Pictures/Wallpapers/Rice"
   },
   "search": {
-    "terminal": "foot"
+    "terminal": "kitty",
+    "height": 0
   },
   "widgets": {
     "items": [
       {
-        "id": "c1a2656a942c0",
+        "id": "greet01",
+        "type": "greeting",
+        "face": "text",
+        "x": 0.035,
+        "y": 0.025,
+        "w": 420,
+        "h": 70,
+        "screen": "eDP-1",
+        "dh": 1080.0
+      },
+      {
+        "id": "c1a2b94e61990",
         "type": "clock",
-        "face": "stretched",
-        "x": 0.05000000074505806,
-        "y": 0.07999999821186066,
-        "w": 300,
-        "h": 280,
+        "face": "digital",
+        "x": 0.035,
+        "y": 0.09,
+        "w": 380,
+        "h": 150,
         "screen": "eDP-1",
         "dh": 1080.0
       },
       {
-        "id": "m1a2656a942c1",
-        "type": "media",
-        "face": "simpleLyrics",
-        "x": 0.05000000074505806,
-        "y": 0.800000011920929,
-        "w": 700,
-        "h": 120,
-        "screen": "eDP-1",
-        "dh": 1080.0
-      },
-      {
-        "id": "w1a2656a942c2",
+        "id": "w1a2b94e61991",
         "type": "weather",
-        "face": "round",
-        "x": 0.8799999952316284,
-        "y": 0.07999999821186066,
-        "w": 110,
+        "face": "full",
+        "x": 0.035,
+        "y": 0.265,
+        "w": 390,
+        "h": 150,
+        "screen": "eDP-1",
+        "dh": 1080.0
+      },
+      {
+        "id": "c1a2b94e61993",
+        "type": "cpu",
+        "face": "circle",
+        "x": 0.035,
+        "y": 0.52,
+        "w": 150,
+        "h": 150,
+        "screen": "eDP-1",
+        "dh": 1080.0
+      },
+      {
+        "id": "r1a2b94e61994",
+        "type": "ram",
+        "face": "circle",
+        "x": 0.125,
+        "y": 0.52,
+        "w": 150,
+        "h": 150,
+        "screen": "eDP-1",
+        "dh": 1080.0
+      },
+      {
+        "id": "d1a2b94e61995",
+        "type": "disk",
+        "face": "circle",
+        "x": 0.215,
+        "y": 0.52,
+        "w": 150,
+        "h": 150,
+        "screen": "eDP-1",
+        "dh": 1080.0
+      },
+      {
+        "id": "c1a2b94e61992",
+        "type": "calendar",
+        "face": "month",
+        "x": 0.8,
+        "y": 0.06,
+        "w": 280,
+        "h": 260,
+        "screen": "eDP-1",
+        "dh": 1080.0
+      },
+      {
+        "id": "notes01",
+        "type": "notes",
+        "face": "default",
+        "x": 0.805,
+        "y": 0.335,
+        "w": 270,
         "h": 220,
         "screen": "eDP-1",
         "dh": 1080.0
       },
       {
-        "id": "b1a2656a942c3",
-        "type": "battery",
-        "face": "circle",
-        "x": 0.8600000143051147,
-        "y": 0.44999998807907104,
-        "w": 150,
-        "h": 150,
+        "id": "g1a2b94e61997",
+        "type": "github",
+        "face": "default",
+        "x": 0.34,
+        "y": 0.7,
+        "w": 560,
+        "h": 190,
+        "screen": "eDP-1",
+        "dh": 1080.0
+      },
+      {
+        "id": "m1a2b94e61996",
+        "type": "media",
+        "face": "full",
+        "x": 0.72,
+        "y": 0.74,
+        "w": 420,
+        "h": 140,
         "screen": "eDP-1",
         "dh": 1080.0
       }
     ],
-    "snap": false
+    "snap": false,
+    "github": {
+      "user": "dobo5923"
+    },
+    "shadow": "soft"
   },
   "quick": {
+    "enabled": false,
     "lastTool": "draw",
     "big": false,
     "max": false,
-    "enabled": false
+    "touch": "bar",
+    "size": "normal",
+    "remember": true,
+    "delay": 250.0,
+    "hideDelay": 600.0,
+    "speed": 260.0,
+    "offInGameMode": true,
+    "offFullscreen": true,
+    "inDesktop": true,
+    "emptyOnly": false,
+    "edgeSize": 2.0
   },
   "notifications": {
-    "style": "corner",
+    "style": "island",
     "throw": "rip",
     "tone": "chime",
-    "dnd": false
+    "dnd": false,
+    "position": "top-right",
+    "sound": true,
+    "soundStyle": "tone",
+    "soundFile": "",
+    "soundVolume": 0.65,
+    "fullscreenSound": true,
+    "presenting": false
   },
   "nightlight": {
-    "enabled": false
+    "enabled": false,
+    "temp": 4000.0,
+    "schedule": "always",
+    "from": "21:00",
+    "to": "07:00"
   },
   "idle": {
-    "enabled": false
+    "enabled": true,
+    "lockAfter": 600.0,
+    "screenOffAfter": 900.0,
+    "dimBefore": 30.0,
+    "suspendAfter": 0.0,
+    "mediaPauses": true,
+    "awakeFromLogin": false
   },
   "launches": {
     "xfce4-about": 2,
     "vim": 1,
-    "ai_mistral_lechat": 1
+    "ai_mistral_lechat": 1,
+    "kitty": 1,
+    "foot": 1
   },
   "apps": {
     "kitty": true,
@@ -150,5 +289,145 @@
   "gaming": {
     "session": null,
     "overlay": false
+  },
+  "experimental": {
+    "enabled": true
+  },
+  "desktop": {
+    "enabled": false,
+    "edge": "top",
+    "appsAt": "center",
+    "startIcon": "distro",
+    "height": 48.0,
+    "floating": false,
+    "titlebars": false,
+    "icons": {
+      "enabled": false,
+      "size": "medium",
+      "home": true,
+      "trash": true
+    },
+    "showDesk": true,
+    "doubleClickMs": 300.0,
+    "titlebarStyle": "monolith",
+    "titlebarColor": "window",
+    "snap": true,
+    "newWindows": "calm",
+    "was": {},
+    "sizes": {
+      "strata": [
+        1048,
+        712
+      ],
+      "foot": [
+        692,
+        492
+      ],
+      "kitty": [
+        800,
+        560
+      ],
+      "nm-connection-editor": [
+        600,
+        437
+      ]
+    }
+  },
+  "sounds": {
+    "enabled": true,
+    "volume": 0.55,
+    "pack": "glass",
+    "customDir": ""
+  },
+  "menus": {
+    "tabs": false,
+    "clickAway": true,
+    "barPlace": "center",
+    "position": "center"
+  },
+  "sysmon": {
+    "dropdown": true,
+    "warn": {
+      "on": true,
+      "mem": 95.0,
+      "vram": 95.0,
+      "cpuTemp": 90.0,
+      "gpuTemp": 90.0
+    }
+  },
+  "capture": {
+    "quality": 92.0,
+    "editor": "builtin",
+    "delay": 0.0
+  },
+  "notes": {
+    "list": [
+      {
+        "id": "rice-theme",
+        "title": "DARK LIQUID GLASS",
+        "content": "Tokyo Storm · Niri scrolling · blurred glass · neon ink",
+        "pinned": true,
+        "updatedAt": 1798400000000
+      }
+    ]
+  },
+  "lock": {
+    "items": [
+      {
+        "id": "lock-clock",
+        "type": "clock",
+        "face": "lumen",
+        "x": 0.32,
+        "y": 0.14,
+        "w": 640,
+        "h": 320,
+        "dh": 1080.0
+      },
+      {
+        "id": "lock-greet",
+        "type": "greeting",
+        "face": "text",
+        "x": 0.36,
+        "y": 0.49,
+        "w": 520,
+        "h": 90,
+        "dh": 1080.0
+      },
+      {
+        "id": "lock-weather",
+        "type": "weather",
+        "face": "full",
+        "x": 0.04,
+        "y": 0.78,
+        "w": 380,
+        "h": 150,
+        "dh": 1080.0
+      },
+      {
+        "id": "lock-usage",
+        "type": "usage",
+        "face": "rings",
+        "x": 0.8,
+        "y": 0.78,
+        "w": 330,
+        "h": 120,
+        "dh": 1080.0
+      }
+    ],
+    "password": {
+      "x": 0.5,
+      "y": 0.85
+    },
+    "perScreen": false
+  },
+  "weather": {
+    "location": {
+      "city": "Moscow",
+      "latitude": 55.7558,
+      "longitude": 37.6173,
+      "timezone": "Europe/Moscow",
+      "country_code": "RU"
+    },
+    "unit": "metric"
   }
 }

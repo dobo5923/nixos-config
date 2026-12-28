@@ -1,0 +1,2 @@
+// Displays. Nothing is pinned here: niri uses each monitor's preferred mode.
+// Settings → Displays writes your choices to this file in ~/.config/niri.

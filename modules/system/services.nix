@@ -18,6 +18,10 @@
     desktopManager.xfce.enable = true;
   };
 
+  # Трей bluetooth и автомонтирование флешек (раньше включались из rice-*)
+  services.blueman.enable = true;
+  services.udisks2.enable = true;
+
   # Питание
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;

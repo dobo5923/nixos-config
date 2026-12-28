@@ -52,18 +52,27 @@ Nix-конфиги остаются источником истины, но Sett
   Settings → Keyboard shortcuts. Кнопка «Reset to Monolith's» в Settings
   заменяет карту дефолтами Monolith (бэкап остаётся как
   `keymap.kdl.before-reset`); канонический набор биндов лежит в `driftwm.nix`.
-- `niri`: `~/.config/niri/config.kdl`, `config/keybinds.kdl`,
-  `config/workspaces.kdl` копируются из `modules/home/niri/*` при активации;
-  `config/monolith-shell.kdl` генерирует сам Monolith. Правки из Settings
-  сохраняются, пока соответствующий файл в Nix не изменён.
+- `niri`: полный эталонный конфиг Monolith — `~/.config/niri/config.kdl` +
+  `config/{env,input,output,workspaces,layout,autostart,keybinds,rules}.kdl`
+  копируются из `modules/home/niri/*` при активации (в `input.kdl` — системные
+  раскладки us/ru, touchpad и курсор Bibata-Modern-Ice); `config/monolith-shell.kdl`
+  дописывает сам Monolith. Правки из Settings сохраняются, пока соответствующий
+  файл в Nix не изменён.
+- `niri` и `xwayland-satellite` собираются с патчами Monolith
+  (`monolith/patches`: minimize, drag-edges, move-across-monitors, move-shrink,
+  underscan и кнопки X11-окон) — `modules/system/wm.nix` (оверлей для niri) и
+  `modules/home/niri.nix` (пропатченный xwayland-satellite с `hiPrio`).
+  Это включает niri extras для Desktop mode и HDMI scaling.
+- `next.json` (`modules/home/assets/monolith/next.json`) включает все фишки
+  шелла: dock, quick access, night light, idle/lock, звуки, плейлист обоев,
+  blur/эффекты, вкладки меню, предупреждения sysmon, экспериментальные функции
+  и Desktop mode; на рабочем столе — 18 виджетов всех основных типов.
 - `fastfetch`, GTK `settings.ini`/`gtk.css`, `next.json` — так же: декларативная
   база в репозитории, живая копия в `~/.config`. Если Nix-файл не менялся,
   правки из UI переживают `hm`/rebuild. Если изменился — живой файл заменяется
   (старый сохраняется рядом как `*.before-nix`).
 - `kitty.conf` и `foot.ini` остаются декларативными и подключают `colors.conf` /
   `colors.ini`, которые пишет Monolith.
-- `hyprland.lua` тоже живая копия: если включить Monolith на Hyprland,
-  `monolith hyprland on` сможет дописать include.
 
 `modules/home/lib/seed-file.nix` — общий помощник этой синхронизации.
 `programs.monolith.settings` при этом не используется: он перезаписывал бы

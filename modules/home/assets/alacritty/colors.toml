@@ -1,26 +1,28 @@
+# Tokyo Night Glass — matches kitty / Monolith Tokyo Storm
+
 [colors.primary]
 background = '#1a1b26'
-foreground = '#c0caf5'
+foreground = '#c8d3f5'
 
 [colors.cursor]
-text = '#c0caf5'
-cursor = '#1a1b26'
+text = '#1a1b26'
+cursor = '#7aa2f7'
 
 [colors.vi_mode_cursor]
 text = '#1a1b26'
-cursor = '#c0caf5'
+cursor = '#bb9af7'
 
 [colors.search.matches]
-foreground = '#c0caf5'
-background = '#3d59a1'
+foreground = '#c8d3f5'
+background = '#33467c'
 
 [colors.search.focused_match]
-foreground = '#15161e'
+foreground = '#1a1b26'
 background = '#f7768e'
 
 [colors.footer_bar]
-foreground = '#c0caf5'
-background = '#283457'
+foreground = '#c8d3f5'
+background = '#24283b'
 
 [colors.hints.start]
 foreground = '#1a1b26'
@@ -31,8 +33,8 @@ foreground = '#1a1b26'
 background = '#7aa2f7'
 
 [colors.selection]
-text = '#c0caf5'
-background = '#283457'
+text = '#c8d3f5'
+background = '#33467c'
 
 [colors.normal]
 black = '#15161e'
@@ -46,20 +48,10 @@ white = '#a9b1d6'
 
 [colors.bright]
 black = '#414868'
-red = '#f7768e'
-green = '#9ece6a'
-yellow = '#e0af68'
-blue = '#7aa2f7'
-magenta = '#bb9af7'
-cyan = '#7dcfff'
-white = '#c0caf5'
-
-[colors.dim]
-black = '#15161e'
-red = '#f7768e'
-green = '#9ece6a'
-yellow = '#e0af68'
-blue = '#7aa2f7'
-magenta = '#bb9af7'
-cyan = '#7dcfff'
-white = '#a9b1d6'
+red = '#ff7a93'
+green = '#b9f27c'
+yellow = '#ff9e64'
+blue = '#82aaff'
+magenta = '#c099ff'
+cyan = '#86e1fc'
+white = '#c8d3f5'

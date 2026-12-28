@@ -10,8 +10,11 @@ in
 {
   programs.monolith.package = monolithCompat;
   programs.firefox.enable = true;
-#programs.monolith.niriConfig = false;
-programs.monolith.browser = false;
+  # niri — полноценный представитель Monolith: системный /etc/niri — эталонный
+  # конфиг Monolith (niriConfig = true по умолчанию), а в ~/.config/niri
+  # Home Manager раскладывает его полную копию (config.kdl + config/*.kdl).
+  # LibreWolf не ставим: Mod+B открывает браузер по умолчанию (Firefox).
+  programs.monolith.browser = false;
 
   # Monolith Phone (Settings → Devices → Phone) и Mission Center из его панели:
   # модуль Monolith на NixOS не ставит scrcpy/adb и mission-center.
@@ -24,8 +27,8 @@ programs.monolith.browser = false;
   # Zapret — обход блокировок (Discord / YouTube)
   services.zapret-rust.enable = true;
   # Throne (прокси-клиент). Без жёсткого "-platform wayland": флаг CLI сильнее
-  # QT_QPA_PLATFORM и ломал Qt-приложение в X11-сессиях (bspwm), где Wayland-
-  # дисплея нет. Платформа задаётся по сессиям: wayland;xcb в driftwm/niri/hyprland.
+  # QT_QPA_PLATFORM и ломал Qt-приложение в X11-сессиях (XFCE), где Wayland-
+  # дисплея нет. Платформа задаётся по сессиям: wayland;xcb в driftwm/niri.
   programs.throne = {
     enable = true;
     tunMode.enable = true;

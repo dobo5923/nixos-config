@@ -1,6 +1,9 @@
-{ pkgs,inputs,config, ... }:
+{ pkgs,inputs,config,lib, ... }:
 
 {
+    nixpkgs.config.permittedInsecurePackages = [
+                    "ventoy-qt5-1.1.18"
+                  ];
   environment.systemPackages = with pkgs; [
     # --- Браузеры / общение ---
     vivaldi
@@ -15,6 +18,7 @@
     wget
     lazygit
     opencode
+    jdk
     postman
     nixd
     python3
@@ -60,12 +64,9 @@
     nh
     unar
     # --- Wayland / десктоп-утилиты ---
-    waybar
     wofi
     fuzzel
-    hyprshot
     swww
-    mako
     swaylock
     swaynotificationcenter
     wl-clipboard
@@ -77,9 +78,11 @@
     libnotify
     flameshot
     shutter
-    xwayland-satellite
-    quickshell
-    noctalia
+    # Патч Monolith: кнопки сворачивания/разворачивания X11-окон в Desktop mode
+    # (та же версия, что и в home/niri.nix; wayvr не пересобирается — без оверлея).
+    (lib.hiPrio (pkgs.xwayland-satellite.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [ "${inputs.monolith.outPath}/monolith/patches/xwayland-satellite-wm-buttons.patch" ];
+    })))
     matugen
     gnome-tweaks
     catfish

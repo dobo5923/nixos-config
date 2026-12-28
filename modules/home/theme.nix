@@ -13,7 +13,7 @@ let
       "gtk-cursor-theme-name=Bibata-Modern-Ice"
       "gtk-cursor-theme-size=24"
       "gtk-decoration-layout=icon:minimize,maximize,close"
-      "gtk-font-name=JetBrainsMono Nerd Font 10"
+      "gtk-font-name=Inter 10"
       "gtk-icon-theme-name=Colloid-Dark"
       "gtk-theme-name=adw-gtk3-dark"
     ] + "\n"
@@ -25,7 +25,7 @@ let
       "gtk-cursor-theme-name=Bibata-Modern-Ice"
       "gtk-cursor-theme-size=24"
       "gtk-decoration-layout=icon:minimize,maximize,close"
-      "gtk-font-name=JetBrainsMono Nerd Font 10"
+      "gtk-font-name=Inter 10"
       "gtk-icon-theme-name=Colloid-Dark"
     ] + "\n"
   );
@@ -33,7 +33,7 @@ let
 in
 
 {
-  # Тёмная тема для GTK/Qt приложений — в тон waybar и driftwm (Tokyo Night)
+  # Тёмная тема для GTK/Qt приложений — в тон driftwm (Tokyo Night)
   gtk = {
     enable = true;
     # Files under ~/.config/gtk-{3,4}.0 are seeded writable below: Monolith's App colours
@@ -48,7 +48,7 @@ in
 
     # Единый шрифт для всех gtk-приложений (как в foot)
     font = {
-      name = "JetBrainsMono Nerd Font";
+      name = "Inter";
       size = 10;
     };
 

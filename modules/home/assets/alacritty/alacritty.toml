@@ -1,15 +1,15 @@
 [general]
-import = ["~/.config/alacritty/themes/noctalia.toml"]
+import = ["~/.config/alacritty/colors.toml"]
 
-general.import = ["colors.toml"]
 [terminal.shell]
 program = "fish"
+
 [font]
 normal.family = "JetBrainsMono Nerd Font"
 size = 11.0
 
 [window]
-opacity = 0.78
+opacity = 0.62
 decorations = "none"
 
 [window.padding]

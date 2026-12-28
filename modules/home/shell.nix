@@ -118,22 +118,74 @@
       bindkey "^[[H" beginning-of-line
       bindkey "^[[F" end-of-line
       bindkey "^[[3~" delete-char
-
-      # В X11-райсе (bspwm) fastfetch показывает минималистичный конфиг райса,
-      # в остальных сессиях — обычный ~/.config/fastfetch/config.jsonc.
-      # XDG_SESSION_DESKTOP у X11-сессии NixOS — "none+bspwm", поэтому подстрока.
-      if [ "$XDG_SESSION_TYPE" = "x11" ] || [[ "$XDG_SESSION_DESKTOP" = *bspwm* ]]; then
-        alias fastfetch='fastfetch --config ~/.config/rice-gray/fastfetch.jsonc'
-      elif [ "$XDG_SESSION_DESKTOP" = "niri-sharki" ]; then
-        alias fastfetch='fastfetch --config ~/.config/rice-sharki/fastfetch.jsonc'
-      fi
     '';
   };
 
-  # 2. Приглашение Starship
+  # 2. Приглашение Starship — Tokyo Night Glass
   programs.starship = {
     enable = true;
     enableZshIntegration = true;
+    settings = {
+      add_newline = true;
+      format = "[╭─](bold #7aa2f7)$username$hostname[in ](bold #565f89)$directory$git_branch$git_status$nix_shell$cmd_duration$fill$time\n[╰─](bold #7aa2f7)$character ";
+      username = {
+        show_always = false;
+        style_user = "bold #c8d3f5";
+        style_root = "bold #f7768e";
+        format = "[$user]($style) ";
+      };
+      hostname = {
+        ssh_only = false;
+        style = "bold #7dcfff";
+        format = "[@$hostname]($style) ";
+      };
+      directory = {
+        style = "bold #bb9af7";
+        truncation_length = 3;
+        truncation_symbol = "…/";
+        substitutions = {
+          "Documents" = "󰈙";
+          "Downloads" = "";
+          "Music" = "󰝚";
+          "Pictures" = "";
+          "nixos-config" = "❄ nixos-config";
+        };
+      };
+      git_branch = {
+        style = "bold #7dcfff";
+        symbol = " ";
+        format = "[$symbol$branch]($style) ";
+      };
+      git_status = {
+        style = "bold #e0af68";
+        format = "[$all_status$ahead_behind]($style) ";
+      };
+      nix_shell = {
+        style = "bold #7aa2f7";
+        symbol = "❄ ";
+        format = "[$symbol$state]($style) ";
+      };
+      cmd_duration = {
+        style = "bold #737aa2";
+        format = "[$duration]($style) ";
+        show_milliseconds = false;
+      };
+      fill = {
+        symbol = " ";
+        style = "#3b4261";
+      };
+      time = {
+        disabled = false;
+        time_format = "%H:%M";
+        style = "bold #737aa2";
+        format = "[$time]($style)";
+      };
+      character = {
+        success_symbol = "[❯](bold #bb9af7)";
+        error_symbol = "[❯](bold #f7768e)";
+        vimcmd_symbol = "[❮](bold #9ece6a)";
+      };
+    };
   };
 
   # 3. Нечеткий поиск по истории команд (Ctrl + R)

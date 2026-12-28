@@ -9,6 +9,15 @@ in
   # здесь — чтобы `hm` ставил их сразу, без sudo.
   home.packages = [ pkgs.scrcpy pkgs.android-tools ];
 
+  # Curated dark-liquid-glass wallpaper set for the Monolith picker/playlist.
+  # Kept in a Rice subfolder so the picker and playlist stay cohesive while
+  # leaving the existing ~/Pictures/Wallpapers untouched.
+  home.file = {
+    "Pictures/Wallpapers/Rice/liquid-glass-city.png".source = ./assets/wallpapers/liquid-glass-city.png;
+    "Pictures/Wallpapers/Rice/obsidian-wave.png".source = ./assets/wallpapers/obsidian-wave.png;
+    "Pictures/Wallpapers/Rice/silk-obsidian.png".source = ./assets/wallpapers/silk-obsidian.png;
+  };
+
   # Базовые настройки шелла (next.json) лежат в репозитории и при активации
   # копируются в живой ~/.config/monolith/next.json. Settings меняет живой файл;
   # если декларативный next.json в Nix не менялся, правки переживают rebuild.

@@ -1,83 +1,44 @@
-/* Основной стиль */
+/* Monolith Glass — SwayNC (Tokyo Storm) */
 * {
-  font-family: "JetBrains Mono", monospace;
+  font-family: "Inter", "JetBrainsMono Nerd Font", sans-serif;
   font-size: 14px;
 }
 
-/* Уведомления */
 .notification {
-  background: #1e1e2e;
-  border: 2px solid #89b4fa;
-  border-radius: 8px;
-  padding: 12px;
-  margin: 8px;
+  background: rgba(26, 27, 38, 0.90);
+  border: 1px solid rgba(122, 162, 247, 0.55);
+  border-radius: 18px;
+  padding: 14px;
+  margin: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
-.notification-content {
-  color: #cdd6f4;
-}
+.notification-content { color: #c8d3f5; }
+.summary { color: #7dcfff; font-weight: 700; }
+.body { color: #c8d3f5; }
+.time { color: #565f89; }
 
-.summary {
-  color: #f38ba8;
-  font-weight: bold;
-}
+.progress-bar { background: #33467c; border-radius: 999px; }
+.progress-bar-fill { background: #7aa2f7; border-radius: 999px; }
 
-.body {
-  color: #cdd6f4;
-}
-
-.time {
-  color: #6c7086;
-}
-
-/* Прогресс-бар */
-.progress-bar {
-  background: #45475a;
-  border-radius: 4px;
-}
-
-.progress-bar-fill {
-  background: #89b4fa;
-  border-radius: 4px;
-}
-
-/* Control Center */
 .control-center {
-  background: #11111b;
-  border: 2px solid #89b4fa;
-  border-radius: 12px;
+  background: rgba(26, 27, 38, 0.92);
+  border: 1px solid rgba(122, 162, 247, 0.55);
+  border-radius: 22px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.50);
 }
 
-.widget-title {
-  color: #cdd6f4;
-  font-size: 18px;
-  font-weight: bold;
-}
+.widget-title { color: #c8d3f5; font-size: 18px; font-weight: 700; }
+.widget-dnd { color: #a9b1d6; }
 
-.widget-dnd {
-  color: #cdd6f4;
-}
-
-/* Кнопки */
 .notification-action {
-  background: #45475a;
-  color: #cdd6f4;
-  border: 1px solid #89b4fa;
-  border-radius: 4px;
+  background: #33467c;
+  color: #c8d3f5;
+  border: 1px solid rgba(122, 162, 247, 0.45);
+  border-radius: 10px;
   padding: 6px 12px;
 }
+.notification-action:hover { background: #7aa2f7; color: #1a1b26; }
 
-.notification-action:hover {
-  background: #89b4fa;
-  color: #1e1e2e;
-}
-
-/* Кнопка закрытия */
-.notification-close {
-  color: #f38ba8;
-}
-
-.notification-close:hover {
-  background: #f38ba8;
-  color: #1e1e2e;
-}
+.notification-close { color: #f7768e; }
+.notification-close:hover { background: #f7768e; color: #1a1b26; }

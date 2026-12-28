@@ -6,15 +6,9 @@
     ./monolith.nix
     ./cli.nix
     ./terminal.nix
-    ./hyprland.nix
-    ./waybar.nix
     ./theme.nix
     ./niri.nix
     ./driftwm.nix
-    ./rice-gray.nix
-    ./rice-amber.nix
-    ./rice-sharki.nix
-    ./rice-caelestia.nix
     ./emacs.nix
     ./dotfiles.nix
     ./psvr.nix

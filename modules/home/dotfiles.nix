@@ -7,9 +7,16 @@ let
 in
 {
   # Терминал kitty (конфиг). Тема (current-theme.conf) генерируется
-  # noctalia/matugen и остаётся вне nix.
-  xdg.configFile."kitty/kitty.conf".source = cfg + "/kitty/kitty.conf";
+  # matugen и остаётся вне nix. kitty.conf — живая записываемая копия
+  # декларативной базы: Monolith (Settings -> Colours, Desktop mode на niri)
+  # дописывает в неё include-строки, поэтому симлинк в стор не подходит.
   xdg.configFile."kitty/themes".source = cfg + "/kitty/themes";
+  home.activation.monolithKittyConf = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run ${seed}/bin/monolith-nix-seed ${cfg + "/kitty/kitty.conf"} "$HOME/.config/kitty/kitty.conf"
+    if [ ! -e "$HOME/.config/kitty/monolith-desktop.conf" ]; then
+      ${pkgs.coreutils}/bin/install -Dm644 /dev/null "$HOME/.config/kitty/monolith-desktop.conf"
+    fi
+  '';
 
   # Alacritty целиком (конфиг, цвета, тема noctalia)
   xdg.configFile."alacritty".source = cfg + "/alacritty";
@@ -32,6 +39,7 @@ in
   # btop. Внимание: btop сохраняет настройки из своего UI при выходе —
   # с симлинком из store они не сохранятся, менять конфиг теперь в nix.
   xdg.configFile."btop/btop.conf".source = cfg + "/btop.conf";
+  xdg.configFile."btop/themes/monolith-glass.theme".source = cfg + "/btop-themes/monolith-glass.theme";
 
   # Lazygit
   xdg.configFile."lazygit/config.yml".source = cfg + "/lazygit/config.yml";
